@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lio Settini | Catalogue d'œuvres 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- ─── SANITY CONFIG ───────────────────────────────────────────── -->
+    <script>
+      const SANITY_PROJECT_ID  = 'vcj9p49g'
+      const SANITY_DATASET     = 'production'
+      const SANITY_API_VERSION = '2024-01-01'
+
+      async function sanityFetch(query) {
+        const url = `https://${SANITY_PROJECT_ID}.api.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodeURIComponent(query)}`
+        const res = await fetch(url)
+        const data = await res.json()
+        return data.result
+      }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans:  ['"Manrope"', 'sans-serif'],
+                    },
+                    colors: {
+                        gallery: {
+                            white:    '#FFFFFF',
+                            offwhite: '#FAFAFA',
+                            gray:     '#EAEAEC',
+                            dark:     '#111111',
+                            gold:     '#C5A86D',
+                            muted:    '#767676',
+                        }
+                    },
+                    boxShadow: {
+                        art:   '0 24px 48px -12px rgba(0,0,0,0.08)',
+                        hover: '0 32px 64px -12px rgba(0,0,0,0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background:#FFF; color:#111; -webkit-font-smoothing:antialiased; }
+        .no-scrollbar::-webkit-scrollbar { display:none; }
+        .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+        .nav-link { position:relative; display:inline-block; }
+        .nav-link::after { content:''; position:absolute; width:0; height:1px; bottom:-2px; left:0; background:currentColor; transition:width .4s; }
+        .nav-link:hover::after { width:100%; }
+
+        .filter-tab { position:relative; display:inline-block; cursor:pointer; transition:color .2s; }
+        .filter-tab::after { content:''; position:absolute; width:0; height:1px; bottom:-2px; left:0; background:#111; transition:width .4s; }
+        .filter-tab.active { color:#111!important; }
+        .filter-tab.active::after { width:100%; }
+
+        .art-container { overflow:hidden; }
+        .art-image { transition:transform 1.2s cubic-bezier(.19,1,.22,1); }
+        .art-card:hover .art-image { transform:scale(1.04); }
+
+        .inquire-btn { opacity:0; transform:translateY(10px); transition:all .5s cubic-bezier(.19,1,.22,1); }
+        .art-card:hover .inquire-btn { opacity:1; transform:translateY(0); }
+
+        ::selection { background:#EAEAEC; color:#111; }
+
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        .fade-in { animation:fadeUp .5s ease forwards; }
+
+        .skeleton { background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:4px; }
+        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- ═══ NAVIGATION ══════════════════════════════════════════════ -->
+    <header id="site-header" class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-6 w-1/3">
+                <button onclick="toggleMenu()" class="text-gallery-dark hover:text-gallery-muted transition-colors flex items-center gap-2 text-xs uppercase tracking-[.15em] font-medium">
+                    <i class="ph ph-list text-lg"></i>
+                    <span class="hidden md:inline">Menu</span>
+                </button>
+                <button onclick="toggleSearch()" class="text-gallery-dark hover:text-gallery-muted transition-colors">
+                    <i class="ph ph-magnifying-glass text-lg"></i>
+                </button>
+            </div>
+            <div class="w-1/3 flex justify-center">
+                <a href="/" class="font-serif text-4xl tracking-wide font-light text-gallery-dark">Lio Settini.</a>
+            </div>
+            <div class="flex items-center justify-end gap-6 w-1/3 text-xs uppercase tracking-[.15em] font-medium">
+                <span id="counter" class="hidden md:inline text-gallery-muted text-xs"></span>
+                <a href="mailto:contact@liosettini.com" class="nav-link hidden md:inline">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ MENU OVERLAY ════════════════════════════════════════════ -->
+    <div id="menu-overlay" class="fixed inset-0 z-[60] bg-white translate-x-[-100%] transition-transform duration-500">
+        <button onclick="toggleMenu()" class="absolute top-8 right-8 text-gallery-dark hover:text-gallery-muted transition-colors">
+            <i class="ph ph-x text-2xl"></i>
+        </button>
+        <div class="flex flex-col justify-center h-full px-16 gap-6">
+            <h2 class="font-serif text-5xl font-light text-gallery-dark mb-2">Collections</h2>
+            <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Toutes les œuvres</button>
+            <button onclick="setFilter('Street Art');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Street Art</button>
+            <button onclick="setFilter('Golf');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
+            <button onclick="setFilter('Art Brut');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Art Brut</button>
+            <button onclick="setFilter('Villes');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Villes</button>
+            <button onclick="setFilter('Point Rose');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Point Rose</button>
+            <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
+            <a href="mailto:contact@liosettini.com" class="mt-6 font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
+        </div>
+    </div>
+
+    <!-- ═══ SEARCH OVERLAY ══════════════════════════════════════════ -->
+    <div id="search-overlay" class="fixed inset-0 z-[60] bg-white/98 backdrop-blur hidden items-center justify-center">
+        <button onclick="toggleSearch()" class="absolute top-8 right-8 text-gallery-dark">
+            <i class="ph ph-x text-2xl"></i>
+        </button>
+        <div class="w-full max-w-xl px-6">
+            <input id="search-input" type="text" placeholder="Rechercher…" oninput="searchArtworks(this.value)"
+                class="w-full font-serif text-3xl border-b-2 border-gallery-dark pb-4 outline-none text-gallery-dark placeholder:text-gallery-gray bg-transparent" />
+        </div>
+    </div>
+
+    <!-- ═══ HERO ════════════════════════════════════════════════════ -->
+    <section class="max-w-[1600px] mx-auto px-6 lg:px-12 pt-32 pb-16">
+        <div class="relative w-full h-[60vh] lg:h-[75vh] bg-gallery-offwhite shadow-art overflow-hidden">
+            <div class="absolute inset-4 lg:inset-8 bg-white p-2">
+                <div class="art-container w-full h-full">
+                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=2000&q=80"
+                         alt="Œuvres Lio Settini"
+                         class="w-full h-full object-cover art-image" />
+                </div>
+            </div>
+            <div class="absolute bottom-12 left-12 lg:bottom-20 lg:left-20 z-10 p-6 bg-white/92 backdrop-blur-md shadow-2xl max-w-sm">
+                <p class="text-[10px] uppercase font-sans tracking-[.2em] text-gallery-muted mb-3 flex items-center gap-2">
+                    <span class="w-4 h-[1px] bg-gallery-muted inline-block"></span> Catalogue 2026
+                </p>
+                <h1 class="font-serif text-4xl lg:text-5xl leading-tight font-light mb-4 text-gallery-dark">
+                    Œuvres originales<br><em>en stock</em>
+                </h1>
+                <p class="font-sans text-sm text-gallery-muted leading-relaxed mb-6">
+                    Peintures uniques — Street Art, Golf, Art Brut, Abstrait.<br>Livraison sécurisée partout en France.
+                </p>
+                <a href="#catalog" class="font-sans text-xs uppercase tracking-[.15em] font-medium border-b border-gallery-dark pb-1 hover:text-gallery-gold hover:border-gallery-gold transition-colors">
+                    Explorer le catalogue
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FILTER BAR ═══════════════════════════════════════════════ -->
+    <div id="catalog" class="sticky top-20 z-40 bg-white/95 backdrop-blur-sm border-y border-gallery-gray py-4 transition-all">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col lg:flex-row justify-between items-center gap-4">
+            <div class="flex overflow-x-auto w-full lg:w-auto no-scrollbar gap-8 pb-1 lg:pb-0">
+                <button onclick="setFilter('all')" class="filter-tab active text-[11px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap">Tout</button>
+                <button onclick="setFilter('Street Art')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Street Art</button>
+                <button onclick="setFilter('Golf')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Golf & Sport</button>
+                <button onclick="setFilter('Art Brut')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Art Brut</button>
+                <button onclick="setFilter('Villes')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Villes</button>
+                <button onclick="setFilter('Point Rose')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Point Rose</button>
+                <button onclick="setFilter('Féminin')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Féminin</button>
+            </div>
+            <div class="flex items-center gap-8 w-full lg:w-auto justify-between lg:justify-end border-t border-gallery-gray lg:border-none pt-4 lg:pt-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-[10px] uppercase font-sans tracking-[.15em] text-gallery-muted mr-1 hidden lg:block">Couleur</span>
+                    <button onclick="setColor('Noir')" class="swatch w-4 h-4 rounded-full bg-[#1A1A1A] border border-gray-200 hover:scale-125 transition-all" data-color="Noir" title="Noir"></button>
+                    <button onclick="setColor('Blanc')" class="swatch w-4 h-4 rounded-full bg-[#F0F0F0] border border-gray-300 hover:scale-125 transition-all" data-color="Blanc" title="Blanc"></button>
+                    <button onclick="setColor('Or')" class="swatch w-4 h-4 rounded-full bg-[#C5A86D] border border-gray-200 hover:scale-125 transition-all" data-color="Or" title="Or"></button>
+                    <button onclick="setColor('Rose')" class="swatch w-4 h-4 rounded-full bg-[#E8829A] border border-gray-200 hover:scale-125 transition-all" data-color="Rose" title="Rose"></button>
+                    <button onclick="setColor('Rouge')" class="swatch w-4 h-4 rounded-full bg-[#8B0000] border border-gray-200 hover:scale-125 transition-all" data-color="Rouge" title="Rouge"></button>
+                    <button onclick="setColor('Bleu')" class="swatch w-4 h-4 rounded-full bg-[#1a3a8f] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu" title="Bleu"></button>
+                    <button onclick="setColor('Bleu Klein')" class="swatch w-4 h-4 rounded-full bg-[#002FA7] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu Klein" title="Bleu Klein"></button>
+                    <button onclick="setColor('Vert')" class="swatch w-4 h-4 rounded-full bg-[#2D6A4F] border border-gray-200 hover:scale-125 transition-all" data-color="Vert" title="Vert"></button>
+                    <button onclick="setColor('Violet')" class="swatch w-4 h-4 rounded-full bg-[#5B2D8E] border border-gray-200 hover:scale-125 transition-all" data-color="Violet" title="Violet"></button>
+                    <button onclick="setColor(null)" class="swatch w-4 h-4 rounded-full bg-white border border-gray-300 flex items-center justify-center" title="Effacer filtre couleur">
+                        <i class="ph ph-x text-[8px] text-gallery-muted"></i>
+                    </button>
+                </div>
+                <select onchange="setSort(this.value)" class="text-[11px] uppercase tracking-[.15em] font-medium text-gallery-dark bg-transparent outline-none cursor-pointer">
+                    <option value="titre">A → Z</option>
+                    <option value="prixAsc">Prix ↑</option>
+                    <option value="prixDesc">Prix ↓</option>
+                    <option value="promo">Promos</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ GRID ════════════════════════════════════════════════════ -->
+    <main class="max-w-[1600px] mx-auto px-6 lg:px-12 py-16">
+        <div id="results-count" class="font-sans text-xs uppercase tracking-widest text-gallery-muted mb-8"></div>
+        <div id="artwork-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+            <div class="skeleton aspect-[3/4]"></div>
+            <div class="skeleton aspect-[3/4]"></div>
+            <div class="skeleton aspect-[3/4]"></div>
+            <div class="skeleton aspect-[3/4]"></div>
+        </div>
+        <div id="no-results" class="hidden text-center py-24">
+            <p class="font-serif text-3xl text-gallery-muted mb-4">Aucune œuvre trouvée</p>
+            <button onclick="resetFilters()" class="font-sans text-xs uppercase tracking-widest text-gallery-dark border-b border-gallery-dark pb-1">Voir tout le catalogue</button>
+        </div>
+    </main>
+
+    <!-- ═══ MODAL ═══════════════════════════════════════════════════ -->
+    <div id="modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" onclick="if(event.target===this)closeModal()">
+        <div class="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto flex flex-col lg:flex-row shadow-2xl">
+            <div class="lg:w-1/2 bg-gallery-offwhite p-8 flex items-center justify-center min-h-[300px]">
+                <img id="modal-img" src="" alt="" class="max-h-[65vh] w-full object-contain shadow-art" />
+            </div>
+            <div class="lg:w-1/2 p-10 flex flex-col justify-between">
+                <div>
+                    <button onclick="closeModal()" class="mb-6 text-gallery-muted hover:text-gallery-dark transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
+                        <i class="ph ph-arrow-left"></i> Fermer
+                    </button>
+                    <p id="modal-collection" class="text-[10px] uppercase tracking-[.2em] text-gallery-gold font-medium mb-2"></p>
+                    <h2 id="modal-titre" class="font-serif text-4xl font-light text-gallery-dark mb-1"></h2>
+                    <p id="modal-style" class="font-sans text-sm text-gallery-muted mb-6"></p>
+                    <p id="modal-description" class="font-sans text-sm text-gallery-muted leading-relaxed mb-6 hidden"></p>
+                    <div class="grid grid-cols-2 gap-4 mb-6 border-t border-gallery-gray pt-6">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Dimensions</p>
+                            <p id="modal-dimensions" class="font-sans text-sm text-gallery-dark font-medium"></p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Format</p>
+                            <p id="modal-format" class="font-sans text-sm text-gallery-dark font-medium"></p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Prix catalogue</p>
+                            <p id="modal-prix" class="font-sans text-sm text-gallery-dark font-medium"></p>
+                        </div>
+                        <div id="modal-promo-block" class="hidden">
+                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Prix promo</p>
+                            <p id="modal-promo" class="font-sans text-sm text-gallery-gold font-semibold"></p>
+                        </div>
+                    </div>
+                    <div id="modal-couleurs" class="flex flex-wrap gap-2 mb-8"></div>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <a id="modal-contact" href="" class="w-full bg-gallery-dark text-white font-sans text-xs uppercase tracking-[.15em] font-medium py-4 text-center hover:bg-gallery-gold transition-colors">
+                        Demande de renseignement
+                    </a>
+                    <p id="modal-statut" class="text-center font-sans text-xs uppercase tracking-widest text-gallery-muted"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ FOOTER ══════════════════════════════════════════════════ -->
+    <footer class="bg-gallery-offwhite border-t border-gallery-gray py-16 mt-8">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-start gap-10">
+            <div>
+                <a href="/" class="font-serif text-3xl tracking-wide font-light text-gallery-dark inline-block mb-4">Lio Settini.</a>
+                <p class="font-sans text-xs text-gallery-muted leading-relaxed max-w-[220px]">
+                    Peintures originales en stock.<br>Livraison sécurisée partout en France.
+                </p>
+            </div>
+            <div class="flex gap-16">
+                <div class="flex flex-col gap-3 font-sans text-sm">
+                    <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Collections</h4>
+                    <button onclick="setFilter('Street Art')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Street Art</button>
+                    <button onclick="setFilter('Golf')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
+                    <button onclick="setFilter('Art Brut')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Art Brut</button>
+                    <button onclick="setFilter('Villes')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Villes</button>
+                    <button onclick="setFilter('Point Rose')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Point Rose</button>
+                </div>
+                <div class="flex flex-col gap-3 font-sans text-sm">
+                    <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Contact</h4>
+                    <a href="mailto:contact@liosettini.com" class="text-gallery-dark hover:text-gallery-gold transition-colors">contact@liosettini.com</a>
+                    <a href="https://instagram.com" target="_blank" class="text-gallery-dark hover:text-gallery-gold transition-colors flex items-center gap-2">
+                        <i class="ph ph-instagram-logo"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 mt-12 pt-6 border-t border-gallery-gray flex justify-between items-center">
+            <p class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted">© 2026 Lio Settini. Tous droits réservés.</p>
+            <button onclick="window.scrollTo(0,0)" class="w-8 h-8 border border-gallery-gray flex items-center justify-center text-gallery-muted hover:border-gallery-dark hover:text-gallery-dark transition-colors">
+                <i class="ph ph-arrow-up text-sm"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ═══ JAVASCRIPT ═══════════════════════════════════════════════ -->
+    <script>
+      let allArtworks  = []
+      let activeFilter = 'all'
+      let activeColor  = null
+      let activeSearch = ''
+      let activeSort   = 'titre'
+
+      async function loadArtworks() {
+        const query = `*[_type == "artwork"] | order(titre asc) {
+          _id, titre, dimensions, format,
+          prixCatalogue, prixPromo, statut,
+          collection, style, couleurs, ambiance,
+          description, featured,
+          "photoUrl": photo.asset->url,
+          "altText": photo.alt
+        }`
+        try {
+          const data = await sanityFetch(query)
+          allArtworks = data || []
+          document.getElementById('counter').textContent = `${allArtworks.length} œuvres`
+          document.getElementById('counter').classList.remove('hidden')
+          renderArtworks(allArtworks)
+        } catch(e) {
+          document.getElementById('artwork-grid').innerHTML = `
+            <div class="col-span-full text-center py-16 col-span-4">
+              <p class="font-serif text-2xl text-gallery-muted mb-4">Studio non encore connecté</p>
+              <p class="font-sans text-sm text-gallery-muted">Remplacez VOTRE_PROJECT_ID par votre vrai projectId Sanity</p>
+            </div>`
+        }
+      }
+
+      function renderArtworks(artworks) {
+        const grid     = document.getElementById('artwork-grid')
+        const noResult = document.getElementById('no-results')
+        const count    = document.getElementById('results-count')
+
+        if (!artworks.length) {
+          grid.innerHTML = ''
+          noResult.classList.remove('hidden')
+          count.textContent = ''
+          return
+        }
+        noResult.classList.add('hidden')
+        count.textContent = `${artworks.length} œuvre${artworks.length > 1 ? 's' : ''}`
+
+        grid.innerHTML = artworks.map((art, i) => {
+          const img = art.photoUrl
+            ? `${art.photoUrl}?w=600&auto=format&fit=max`
+            : `https://placehold.co/600x750/FAFAFA/AAAAAA?text=${encodeURIComponent(art.titre)}`
+
+          const hasPromo = art.prixPromo && art.prixPromo < art.prixCatalogue
+          const isSold   = art.statut === 'Vendu'
+
+          const prix = hasPromo
+            ? `<span class="line-through text-gallery-muted mr-1.5">€ ${fmt(art.prixCatalogue)}</span><span class="text-gallery-gold font-semibold">€ ${fmt(art.prixPromo)}</span>`
+            : `€ ${fmt(art.prixCatalogue)}`
+
+          const badge = art.featured
+            ? `<div class="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-white/90 px-2.5 py-1 shadow-sm">
+                 <div class="w-1.5 h-1.5 rounded-full bg-gallery-gold"></div>
+                 <span class="font-sans text-[9px] uppercase tracking-[.2em]">Coup de cœur</span>
+               </div>` : ''
+
+          const sold = isSold
+            ? `<div class="absolute inset-0 bg-white/70 z-10 flex items-center justify-center">
+                 <span class="text-[10px] uppercase tracking-[.2em] text-gallery-muted border border-gallery-muted px-4 py-1.5">Vendu</span>
+               </div>` : ''
+
+          return `
+          <article class="art-card group flex flex-col gap-4 cursor-pointer fade-in" style="animation-delay:${Math.min(i * .04, .5)}s"
+                   onclick='openModal(${JSON.stringify(art)})'>
+            <div class="relative bg-gallery-offwhite p-5 shadow-sm group-hover:shadow-hover transition-shadow duration-500">
+              ${badge}${sold}
+              <div class="art-container w-full aspect-[3/4]">
+                <img src="${img}" alt="${(art.altText || art.titre).replace(/"/g,'')}" loading="lazy"
+                     class="art-image w-full h-full object-contain" />
+              </div>
+              <button class="inquire-btn absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur px-6 py-2.5 text-[10px] uppercase tracking-[.15em] font-medium border border-gallery-gray shadow-md z-10 hover:bg-gallery-dark hover:text-white transition-colors whitespace-nowrap">
+                Voir l'œuvre
+              </button>
+            </div>
+            <div class="border-t border-gallery-gray pt-3 flex justify-between items-start">
+              <div class="flex-1 min-w-0 pr-3">
+                <h2 class="font-serif text-xl text-gallery-dark leading-snug mb-0.5 group-hover:text-gallery-gold transition-colors truncate">${art.titre}</h2>
+                <p class="font-sans text-[10px] uppercase tracking-[.1em] text-gallery-muted">${(art.collection||[]).join(' · ')}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-sans text-xs text-gallery-dark">${prix}</p>
+                <p class="font-sans text-[10px] text-gallery-muted mt-0.5">${art.dimensions||''}</p>
+              </div>
+            </div>
+          </article>`
+        }).join('')
+      }
+
+      function fmt(n) { return n ? n.toLocaleString('fr-FR') : '—' }
+
+      function applyFilters() {
+        let f = [...allArtworks]
+        if (activeFilter !== 'all') f = f.filter(a => (a.collection||[]).includes(activeFilter))
+        if (activeColor) f = f.filter(a => (a.couleurs||[]).some(c => c.toLowerCase().includes(activeColor.toLowerCase())))
+        if (activeSearch) {
+          const q = activeSearch.toLowerCase()
+          f = f.filter(a =>
+            (a.titre||'').toLowerCase().includes(q) ||
+            (a.collection||[]).join(' ').toLowerCase().includes(q) ||
+            (a.style||[]).join(' ').toLowerCase().includes(q)
+          )
+        }
+        if      (activeSort === 'prixAsc')  f.sort((a,b) => (a.prixCatalogue||0)-(b.prixCatalogue||0))
+        else if (activeSort === 'prixDesc') f.sort((a,b) => (b.prixCatalogue||0)-(a.prixCatalogue||0))
+        else if (activeSort === 'promo')    f = f.filter(a=>a.prixPromo).sort((a,b)=>(a.prixPromo||0)-(b.prixPromo||0))
+        else f.sort((a,b) => (a.titre||'').localeCompare(b.titre||'','fr'))
+        renderArtworks(f)
+      }
+
+      function setFilter(col) {
+        activeFilter = col
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          const match = t.getAttribute('onclick')?.includes(`'${col}'`)
+          t.classList.toggle('active', match)
+          t.classList.toggle('text-gallery-dark', match)
+          t.classList.toggle('text-gallery-muted', !match)
+        })
+        applyFilters()
+      }
+
+      function setColor(color) {
+        activeColor = color
+        document.querySelectorAll('.swatch').forEach(s => s.style.outline = '')
+        if (color) {
+          const btn = document.querySelector(`.swatch[data-color="${color}"]`)
+          if (btn) btn.style.outline = '2px solid #111'
+        }
+        applyFilters()
+      }
+
+      function setSort(v) { activeSort = v; applyFilters() }
+      function searchArtworks(v) { activeSearch = v; applyFilters() }
+      function resetFilters() { activeFilter='all'; activeColor=null; activeSearch=''; activeSort='titre'; setFilter('all'); setColor(null); }
+
+      function openModal(art) {
+        const img = art.photoUrl
+          ? `${art.photoUrl}?w=900&auto=format&fit=max`
+          : `https://placehold.co/800x1000/FAFAFA/AAAAAA?text=${encodeURIComponent(art.titre)}`
+
+        document.getElementById('modal-img').src = img
+        document.getElementById('modal-img').alt = art.altText || art.titre
+        document.getElementById('modal-titre').textContent      = art.titre
+        document.getElementById('modal-collection').textContent = (art.collection||[]).join(' · ')
+        document.getElementById('modal-style').textContent      = (art.style||[]).join(', ')
+        document.getElementById('modal-dimensions').textContent = art.dimensions || '—'
+        document.getElementById('modal-format').textContent     = art.format || '—'
+        document.getElementById('modal-prix').textContent       = art.prixCatalogue ? `€ ${fmt(art.prixCatalogue)}` : 'Prix sur demande'
+        document.getElementById('modal-statut').textContent     = art.statut || ''
+
+        const desc = document.getElementById('modal-description')
+        desc.textContent = art.description || ''
+        desc.classList.toggle('hidden', !art.description)
+
+        const promoBlock = document.getElementById('modal-promo-block')
+        if (art.prixPromo && art.prixPromo < art.prixCatalogue) {
+          document.getElementById('modal-promo').textContent = `€ ${fmt(art.prixPromo)}`
+          promoBlock.classList.remove('hidden')
+        } else promoBlock.classList.add('hidden')
+
+        document.getElementById('modal-couleurs').innerHTML =
+          (art.couleurs||[]).map(c=>`<span class="text-[10px] uppercase tracking-wider border border-gallery-gray px-3 py-1 text-gallery-muted font-sans">${c}</span>`).join('')
+
+        document.getElementById('modal-contact').href =
+          `mailto:contact@liosettini.com?subject=Renseignement%20—%20${encodeURIComponent(art.titre)}`
+
+        const modal = document.getElementById('modal')
+        modal.classList.remove('hidden')
+        modal.classList.add('flex')
+        document.body.style.overflow = 'hidden'
+      }
+
+      function closeModal() {
+        document.getElementById('modal').classList.add('hidden')
+        document.getElementById('modal').classList.remove('flex')
+        document.body.style.overflow = ''
+      }
+
+      let menuOpen = false
+      function toggleMenu() {
+        menuOpen = !menuOpen
+        document.getElementById('menu-overlay').style.transform = menuOpen ? 'translateX(0)' : 'translateX(-100%)'
+      }
+
+      function toggleSearch() {
+        const s = document.getElementById('search-overlay')
+        const visible = !s.classList.contains('hidden')
+        s.classList.toggle('hidden', visible)
+        s.classList.toggle('flex', !visible)
+        if (!visible) setTimeout(() => document.getElementById('search-input').focus(), 100)
+      }
+
+      window.addEventListener('scroll', () => {
+        document.getElementById('site-header').style.boxShadow =
+          window.scrollY > 50 ? '0 1px 20px rgba(0,0,0,0.06)' : ''
+      })
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeModal(); if(menuOpen) toggleMenu() }
+      })
+
+      loadArtworks()
+    </script>
+</body>
+</html>
