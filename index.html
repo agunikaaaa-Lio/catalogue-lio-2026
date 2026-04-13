@@ -139,12 +139,11 @@
         <div class="relative w-full h-[60vh] lg:h-[75vh] bg-gallery-offwhite shadow-art overflow-hidden">
             <div class="absolute inset-4 lg:inset-8 bg-white p-2">
                 <div class="art-container w-full h-full">
-                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=2000&q=80"
-                         alt="Œuvres Lio Settini"
+                    <img id="hero-img" src="" alt="Œuvres Lio Settini"
                          class="w-full h-full object-cover art-image" />
                 </div>
             </div>
-            <div class="absolute bottom-12 left-12 lg:bottom-20 lg:left-20 z-10 p-6 bg-white/92 backdrop-blur-md shadow-2xl max-w-sm">
+            <div class="absolute bottom-12 left-12 lg:bottom-20 lg:left-20 z-10 p-6 bg-white shadow-xl max-w-sm">
                 <p class="text-[10px] uppercase font-sans tracking-[.2em] text-gallery-muted mb-3 flex items-center gap-2">
                     <span class="w-4 h-[1px] bg-gallery-muted inline-block"></span> Catalogue 2026
                 </p>
@@ -202,7 +201,7 @@
     <!-- ═══ GRID ════════════════════════════════════════════════════ -->
     <main class="max-w-[1600px] mx-auto px-6 lg:px-12 py-16">
         <div id="results-count" class="font-sans text-xs uppercase tracking-widest text-gallery-muted mb-8"></div>
-        <div id="artwork-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+        <div id="artwork-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-20">
             <div class="skeleton aspect-[3/4]"></div>
             <div class="skeleton aspect-[3/4]"></div>
             <div class="skeleton aspect-[3/4]"></div>
@@ -316,6 +315,13 @@
           allArtworks = data || []
           document.getElementById('counter').textContent = `${allArtworks.length} œuvres`
           document.getElementById('counter').classList.remove('hidden')
+
+          // Hero : première œuvre featured, ou première du catalogue
+          const heroArt = allArtworks.find(a => a.featured && a.photoUrl) || allArtworks.find(a => a.photoUrl)
+          if (heroArt) {
+            document.getElementById('hero-img').src = `${heroArt.photoUrl}?w=2000&auto=format&fit=crop`
+          }
+
           renderArtworks(allArtworks)
         } catch(e) {
           document.getElementById('artwork-grid').innerHTML = `
@@ -362,6 +368,40 @@
             ? `<div class="absolute inset-0 bg-white/70 z-10 flex items-center justify-center">
                  <span class="text-[10px] uppercase tracking-[.2em] text-gallery-muted border border-gallery-muted px-4 py-1.5">Vendu</span>
                </div>` : ''
+
+          // Editorial full-width card for featured artworks
+          if (art.featured) {
+            return `
+            <article class="art-card group col-span-full cursor-pointer fade-in" style="animation-delay:${Math.min(i * .04, .5)}s"
+                     onclick='openModal(${JSON.stringify(art)})'>
+              <div class="flex flex-col lg:flex-row gap-0 shadow-art group-hover:shadow-hover transition-shadow duration-500">
+                <div class="relative lg:w-3/5 bg-gallery-offwhite overflow-hidden">
+                  ${sold}
+                  <div class="art-container w-full aspect-[4/3] lg:aspect-auto lg:h-[60vh]">
+                    <img src="${img}" alt="${(art.altText || art.titre).replace(/"/g,'')}" loading="lazy"
+                         class="art-image w-full h-full object-cover" />
+                  </div>
+                </div>
+                <div class="lg:w-2/5 bg-gallery-offwhite flex flex-col justify-center p-10 lg:p-16 gap-6 border-t lg:border-t-0 lg:border-l border-gallery-gray">
+                  <div>
+                    <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-gold mb-3 flex items-center gap-2">
+                      <span class="w-4 h-[1px] bg-gallery-gold inline-block"></span> Coup de cœur
+                    </p>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-light text-gallery-dark leading-tight mb-2 group-hover:text-gallery-gold transition-colors">${art.titre}</h2>
+                    <p class="font-sans text-[10px] uppercase tracking-[.15em] text-gallery-muted mb-6">${(art.collection||[]).join(' · ')}</p>
+                    ${art.description ? `<p class="font-sans text-sm text-gallery-muted leading-relaxed mb-6">${art.description}</p>` : ''}
+                  </div>
+                  <div class="flex flex-col gap-1 border-t border-gallery-gray pt-6">
+                    <p class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted">${art.dimensions||''} · ${art.format||''}</p>
+                    <p class="font-sans text-base text-gallery-dark mt-1">${prix}</p>
+                  </div>
+                  <button class="self-start font-sans text-xs uppercase tracking-[.15em] font-medium border-b border-gallery-dark pb-1 hover:text-gallery-gold hover:border-gallery-gold transition-colors mt-2">
+                    Voir l'œuvre
+                  </button>
+                </div>
+              </div>
+            </article>`
+          }
 
           return `
           <article class="art-card group flex flex-col gap-4 cursor-pointer fade-in" style="animation-delay:${Math.min(i * .04, .5)}s"
