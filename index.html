@@ -724,7 +724,15 @@
         document.getElementById('modal-style').textContent      = (art.style||[]).join(', ')
         document.getElementById('modal-dimensions').textContent = art.dimensions || '—'
         document.getElementById('modal-format').textContent     = art.format || '—'
-        document.getElementById('modal-prix').textContent       = art.prixCatalogue ? `€ ${fmt(art.prixCatalogue)}` : 'Prix sur demande'
+        const prixEl = document.getElementById('modal-prix')
+        if (art.prixCatalogue) {
+          const hasPromo = art.prixPromo && art.prixPromo < art.prixCatalogue
+          prixEl.innerHTML = hasPromo
+            ? `<span class="line-through text-gallery-muted">€ ${fmt(art.prixCatalogue)}</span>`
+            : `€ ${fmt(art.prixCatalogue)}`
+        } else {
+          prixEl.textContent = 'Prix sur demande'
+        }
         document.getElementById('modal-statut').textContent     = art.statut === 'Vendu' ? '🔴 Vendu' : art.statut === 'Réservé' ? '🟡 Réservé' : '✅ Disponible'
 
         const desc = document.getElementById('modal-description')
