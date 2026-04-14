@@ -254,10 +254,16 @@
         <div class="flex flex-col lg:flex-row h-full pt-[65px]">
 
             <!-- Image — 62% -->
-            <div class="lg:w-[62%] h-[50vh] lg:h-full art-container flex items-center justify-center bg-[#F7F5F0] relative">
+            <div class="lg:w-[62%] h-[50vh] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative overflow-hidden"
+                 style="padding:3%">
                 <img id="modal-img" src="" alt=""
-                     class="art-image max-h-full max-w-full"
-                     style="max-height:82%;max-width:82%;transition:opacity .3s" />
+                     class="art-image select-none"
+                     style="max-height:94%;max-width:94%;transition:opacity .3s;cursor:zoom-in;
+                            box-shadow:0 12px 48px rgba(0,0,0,0.18),0 2px 8px rgba(0,0,0,0.08)" />
+                <!-- hint loupe -->
+                <div id="modal-zoom-hint" class="absolute bottom-4 right-4 flex items-center gap-1.5 text-[9px] uppercase tracking-[.2em] text-gallery-muted opacity-60 pointer-events-none select-none">
+                    <i class="ph ph-magnifying-glass-plus text-sm"></i> Survol pour zoomer
+                </div>
                 <div id="modal-sold-badge" class="hidden absolute inset-0 flex items-center justify-center">
                     <span class="text-xs uppercase tracking-[.2em] text-gallery-muted border border-gallery-muted px-6 py-2">Vendu</span>
                 </div>
@@ -709,6 +715,70 @@
       })
 
       loadArtworks()
+
+      // ── Loupe / zoom au survol de l'image dans la modal ───────────────
+      ;(function() {
+        const ZOOM   = 2.8   // facteur de grossissement
+        const SIZE   = 180   // diamètre de la loupe en px
+        const BORDER = 1     // épaisseur du bord
+
+        // Création de la loupe
+        const loupe = document.createElement('div')
+        loupe.id = 'loupe'
+        Object.assign(loupe.style, {
+          position:       'fixed',
+          width:          SIZE + 'px',
+          height:         SIZE + 'px',
+          borderRadius:   '50%',
+          border:         `${BORDER}px solid rgba(0,0,0,0.12)`,
+          boxShadow:      '0 8px 32px rgba(0,0,0,0.2)',
+          backgroundRepeat: 'no-repeat',
+          pointerEvents:  'none',
+          display:        'none',
+          zIndex:         '9999',
+          cursor:         'none',
+        })
+        document.body.appendChild(loupe)
+
+        function updateLoupe(e) {
+          const img  = document.getElementById('modal-img')
+          if (!img || !img.src) return
+          const rect = img.getBoundingClientRect()
+          const x    = e.clientX - rect.left   // position dans l'image rendue
+          const y    = e.clientY - rect.top
+
+          // Arrêt si on sort de l'image
+          if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+            loupe.style.display = 'none'; return
+          }
+
+          const bgW = rect.width  * ZOOM
+          const bgH = rect.height * ZOOM
+          const bgX = -(x * ZOOM - SIZE / 2)
+          const bgY = -(y * ZOOM - SIZE / 2)
+
+          loupe.style.display         = 'block'
+          loupe.style.left            = (e.clientX - SIZE / 2) + 'px'
+          loupe.style.top             = (e.clientY - SIZE / 2) + 'px'
+          loupe.style.backgroundImage = `url(${img.src})`
+          loupe.style.backgroundSize  = `${bgW}px ${bgH}px`
+          loupe.style.backgroundPosition = `${bgX}px ${bgY}px`
+        }
+
+        document.addEventListener('mousemove', e => {
+          const img = document.getElementById('modal-img')
+          const modal = document.getElementById('modal')
+          if (!img || modal.classList.contains('hidden')) { loupe.style.display='none'; return }
+          updateLoupe(e)
+        })
+
+        // Cache la loupe quand la souris quitte l'image
+        document.addEventListener('mouseleave', () => { loupe.style.display = 'none' })
+
+        // Cache aussi quand on ferme la modal
+        const origClose = window.closeModal
+        window.closeModal = function() { loupe.style.display = 'none'; origClose() }
+      })()
     </script>
 </body>
 </html>
