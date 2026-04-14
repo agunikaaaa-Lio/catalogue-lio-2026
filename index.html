@@ -124,7 +124,7 @@
             </div>
             <div class="flex items-center justify-end gap-6 w-1/3 text-xs uppercase tracking-[.15em] font-medium">
                 <span id="counter" class="hidden md:inline text-gallery-muted text-xs"></span>
-                <a href="mailto:contact@liosettini.com" class="nav-link hidden md:inline">Contact</a>
+                <a href="mailto:iwant@liosettini.com" class="nav-link hidden md:inline">Contact</a>
             </div>
         </div>
     </header>
@@ -153,7 +153,7 @@
               <button onclick="setStyle('Pop Art');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Pop Art</button>
               <button onclick="setStyle('Figuratif');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Figuratif</button>
             </div>
-            <a href="mailto:contact@liosettini.com" class="mt-4 font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
+            <a href="mailto:iwant@liosettini.com" class="mt-4 font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
         </div>
     </div>
 
@@ -172,11 +172,10 @@
     <section class="relative w-full h-[75vh] lg:h-[90vh] overflow-hidden pt-20">
         <div class="absolute inset-0">
             <img id="hero-img" src="" alt="Œuvres Lio Settini"
-                 class="w-full h-full object-cover art-image" />
-            <!-- dégradé bas pour lisibilité du texte -->
+                 class="w-full h-full object-cover"
+                 style="transition:opacity .8s ease" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
         </div>
-        <!-- texte positionné en bas gauche sur l'image pleine page -->
         <div class="absolute bottom-10 left-8 lg:bottom-16 lg:left-16 z-10 max-w-lg">
             <p class="text-[10px] uppercase font-sans tracking-[.25em] text-white/70 mb-3 flex items-center gap-2">
                 <span class="w-5 h-[1px] bg-white/50 inline-block"></span> Catalogue 2026
@@ -187,6 +186,53 @@
             <a href="#catalog" class="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[.2em] font-medium text-white border-b border-white/50 pb-1 hover:text-gallery-gold hover:border-gallery-gold transition-colors">
                 Explorer le catalogue <span class="text-base">↓</span>
             </a>
+        </div>
+        <!-- Dots navigation hero -->
+        <div id="hero-dots" class="absolute bottom-6 right-8 lg:bottom-8 lg:right-16 z-10 flex items-center gap-2"></div>
+    </section>
+
+    <!-- ═══ BIO ARTISTE ══════════════════════════════════════════════ -->
+    <section id="bio-section" class="border-b border-gallery-gray">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+
+                <!-- Photo -->
+                <div class="lg:w-[36%] shrink-0">
+                    <div id="bio-photo-wrap" class="art-container aspect-[3/4] hidden">
+                        <img id="bio-photo" src="" alt="Lio Settini"
+                             class="art-image w-full h-full object-cover" />
+                    </div>
+                    <!-- Placeholder si pas de photo Sanity -->
+                    <div id="bio-photo-placeholder" class="aspect-[3/4] bg-gallery-gray flex items-center justify-center">
+                        <p class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted">Photo à venir</p>
+                    </div>
+                </div>
+
+                <!-- Texte -->
+                <div class="lg:w-[64%] flex flex-col gap-6">
+                    <p class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold flex items-center gap-2">
+                        <span class="w-5 h-[1px] bg-gallery-gold inline-block"></span> L'artiste
+                    </p>
+                    <h2 class="font-serif text-5xl lg:text-6xl font-light text-gallery-dark leading-tight">Lio Settini</h2>
+                    <div id="bio-text" class="font-sans text-sm text-gallery-muted leading-relaxed flex flex-col gap-4">
+                        <p>Lio Settini peint comme il vit — avec une énergie qui ne s'excuse pas. Son œuvre navigue entre la rue et l'atelier, entre le geste brut du dripping et la précision de la peinture au couteau, entre l'icône pop et la figure humaine.</p>
+                        <p>Formé dans l'énergie de la peinture urbaine, il développe un langage pictural singulier où se croisent le champion sportif, la silhouette féminine, la ville la nuit et le héros de la culture populaire. Basé dans le Sud de la France, il travaille sur grand format, avec une palette qui va du bleu Klein au noir de jais, du rose fuchsia à l'or.</p>
+                        <p>Chaque toile est une déclaration. Ses œuvres originales, toutes disponibles en stock, sont livrées partout en France.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 border-t border-gallery-gray pt-6 mt-2">
+                        <a href="mailto:iwant@liosettini.com" class="font-sans text-sm text-gallery-dark hover:text-gallery-gold transition-colors flex items-center gap-2">
+                            <i class="ph ph-envelope text-base"></i> iwant@liosettini.com
+                        </a>
+                        <a id="bio-tel" href="" class="hidden font-sans text-sm text-gallery-dark hover:text-gallery-gold transition-colors flex items-center gap-2">
+                            <i class="ph ph-phone text-base"></i> <span id="bio-tel-text"></span>
+                        </a>
+                        <a id="bio-instagram" href="" target="_blank" class="hidden font-sans text-sm text-gallery-dark hover:text-gallery-gold transition-colors flex items-center gap-2">
+                            <i class="ph ph-instagram-logo text-base"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -222,7 +268,7 @@
                 <!-- Couleurs + Tri -->
                 <div class="flex items-center gap-4 shrink-0">
                     <div class="flex items-center gap-2">
-                        <span class="text-[9px] uppercase tracking-[.15em] text-gallery-muted hidden lg:block">Couleur</span>
+                        <span class="text-[9px] uppercase tracking-[.15em] text-gallery-muted hidden lg:block">Filtrer par couleur</span>
                         <button onclick="setColor('Noir')" class="swatch w-4 h-4 rounded-full bg-[#1A1A1A] border border-gray-200 hover:scale-125 transition-all" data-color="Noir" title="Noir"></button>
                         <button onclick="setColor('Blanc/Gris')" class="swatch w-4 h-4 rounded-full border border-gray-300 hover:scale-125 transition-all" data-color="Blanc/Gris" title="Blanc · Gris" style="background:linear-gradient(135deg,#F5F5F5 50%,#9E9E9E 50%)"></button>
                         <button onclick="setColor('Rose')" class="swatch w-4 h-4 rounded-full bg-[#E8829A] border border-gray-200 hover:scale-125 transition-all" data-color="Rose" title="Rose"></button>
@@ -367,15 +413,18 @@
             <div class="flex gap-16">
                 <div class="flex flex-col gap-3 font-sans text-sm">
                     <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Collections</h4>
-                    <button onclick="setFilter('Street Art')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Street Art</button>
-                    <button onclick="setFilter('Golf')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
-                    <button onclick="setFilter('Art Brut')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Art Brut</button>
-                    <button onclick="setFilter('Villes')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Villes</button>
-                    <button onclick="setFilter('Point Rose')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Point Rose</button>
+                    <button onclick="setFilter('Golf & Sport')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
+                    <button onclick="setFilter('Féminin')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
+                    <button onclick="setFilter('Villes & Urbain')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Villes & Urbain</button>
+                    <button onclick="setFilter('Icônes')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Icônes</button>
+                    <button onclick="setFilter('Nature & Floral')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Nature & Floral</button>
                 </div>
                 <div class="flex flex-col gap-3 font-sans text-sm">
                     <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Contact</h4>
-                    <a href="mailto:contact@liosettini.com" class="text-gallery-dark hover:text-gallery-gold transition-colors">contact@liosettini.com</a>
+                    <a href="mailto:iwant@liosettini.com" class="text-gallery-dark hover:text-gallery-gold transition-colors">iwant@liosettini.com</a>
+                    <a href="tel:+33600000000" id="footer-tel" class="text-gallery-dark hover:text-gallery-gold transition-colors flex items-center gap-2">
+                        <i class="ph ph-phone"></i> <span id="footer-tel-text">+33 6 00 00 00 00</span>
+                    </a>
                     <a href="https://instagram.com" target="_blank" class="text-gallery-dark hover:text-gallery-gold transition-colors flex items-center gap-2">
                         <i class="ph ph-instagram-logo"></i> Instagram
                     </a>
@@ -393,11 +442,90 @@
     <!-- ═══ JAVASCRIPT ═══════════════════════════════════════════════ -->
     <script>
       let allArtworks  = []
-      let activeFilter = 'all'   // collection
-      let activeStyle  = 'all'   // technique
+      let activeFilter = 'all'
+      let activeStyle  = 'all'
       let activeColor  = null
       let activeSearch = ''
       let activeSort   = 'titre'
+
+      // ── Hero rotation ────────────────────────────────────────────────
+      let heroImages = []
+      let heroIndex  = 0
+
+      function setHeroSlide(index) {
+        heroIndex = index
+        const img = document.getElementById('hero-img')
+        img.style.opacity = '0'
+        setTimeout(() => {
+          img.src = `${heroImages[heroIndex].photoUrl}?w=2000&auto=format&fit=crop`
+          img.style.opacity = '1'
+        }, 500)
+        document.querySelectorAll('.hero-dot').forEach((d, i) => {
+          d.classList.toggle('opacity-100', i === heroIndex)
+          d.classList.toggle('opacity-40',  i !== heroIndex)
+        })
+      }
+
+      function startHeroRotation() {
+        if (heroImages.length <= 1) return
+        setInterval(() => setHeroSlide((heroIndex + 1) % heroImages.length), 6000)
+      }
+
+      function initHero() {
+        heroImages = allArtworks.filter(a => a.featured && a.photoUrl)
+        if (!heroImages.length) heroImages = allArtworks.filter(a => a.photoUrl).slice(0, 5)
+        if (!heroImages.length) return
+
+        // Premier slide
+        document.getElementById('hero-img').src = `${heroImages[0].photoUrl}?w=2000&auto=format&fit=crop`
+
+        // Dots si plusieurs images
+        if (heroImages.length > 1) {
+          document.getElementById('hero-dots').innerHTML = heroImages.map((_, i) =>
+            `<button class="hero-dot w-2 h-2 rounded-full bg-white transition-opacity ${i === 0 ? 'opacity-100' : 'opacity-40'}"
+                     onclick="setHeroSlide(${i})"></button>`
+          ).join('')
+          startHeroRotation()
+        }
+      }
+
+      // ── Bio artiste ──────────────────────────────────────────────────
+      async function loadArtiste() {
+        try {
+          const a = await sanityFetch(`*[_type == "artiste"][0] {
+            bio, telephone, instagram,
+            "photoUrl": photo.asset->url
+          }`)
+          if (!a) return
+          if (a.bio) {
+            document.getElementById('bio-text').innerHTML =
+              a.bio.split('\n').filter(Boolean).map(p => `<p>${p}</p>`).join('')
+          }
+          if (a.photoUrl) {
+            document.getElementById('bio-photo').src = `${a.photoUrl}?w=800&auto=format&fit=max`
+            document.getElementById('bio-photo-wrap').classList.remove('hidden')
+            document.getElementById('bio-photo-placeholder').classList.add('hidden')
+          }
+          if (a.telephone) {
+            const tel = a.telephone
+            const bioTel = document.getElementById('bio-tel')
+            bioTel.href = `tel:${tel.replace(/\s/g,'')}`
+            document.getElementById('bio-tel-text').textContent = tel
+            bioTel.classList.remove('hidden')
+            // footer aussi
+            const footerTel = document.getElementById('footer-tel')
+            if (footerTel) {
+              footerTel.href = `tel:${tel.replace(/\s/g,'')}`
+              document.getElementById('footer-tel-text').textContent = tel
+            }
+          }
+          if (a.instagram) {
+            const ig = document.getElementById('bio-instagram')
+            ig.href = a.instagram
+            ig.classList.remove('hidden')
+          }
+        } catch(e) { /* silencieux */ }
+      }
 
       async function loadArtworks() {
         const query = `*[_type == "artwork"] | order(titre asc) {
@@ -414,18 +542,12 @@
           document.getElementById('counter').textContent = `${allArtworks.length} œuvres`
           document.getElementById('counter').classList.remove('hidden')
 
-          // Hero : première œuvre featured, ou première du catalogue
-          const heroArt = allArtworks.find(a => a.featured && a.photoUrl) || allArtworks.find(a => a.photoUrl)
-          if (heroArt) {
-            document.getElementById('hero-img').src = `${heroArt.photoUrl}?w=2000&auto=format&fit=crop`
-          }
-
+          initHero()
           renderArtworks(allArtworks, true)
         } catch(e) {
           document.getElementById('artwork-grid').innerHTML = `
-            <div class="col-span-full text-center py-16 col-span-4">
+            <div class="col-span-full text-center py-16">
               <p class="font-serif text-2xl text-gallery-muted mb-4">Studio non encore connecté</p>
-              <p class="font-sans text-sm text-gallery-muted">Remplacez VOTRE_PROJECT_ID par votre vrai projectId Sanity</p>
             </div>`
         }
       }
@@ -751,7 +873,7 @@
           ).join('')
 
         document.getElementById('modal-contact').href =
-          `mailto:contact@liosettini.com?subject=Renseignement%20—%20${encodeURIComponent(art.titre)}`
+          `mailto:iwant@liosettini.com?subject=Renseignement%20—%20${encodeURIComponent(art.titre)}`
 
         const sold = document.getElementById('modal-sold-badge')
         sold.classList.toggle('hidden', art.statut !== 'Vendu')
@@ -802,6 +924,7 @@
       })
 
       loadArtworks()
+      loadArtiste()
 
       // ── Loupe / zoom au survol de l'image dans la modal ───────────────
       ;(function() {
