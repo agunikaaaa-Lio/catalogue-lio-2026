@@ -230,46 +230,82 @@
         </div>
     </main>
 
-    <!-- ═══ MODAL ═══════════════════════════════════════════════════ -->
-    <div id="modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4" onclick="if(event.target===this)closeModal()">
-        <div class="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto flex flex-col lg:flex-row shadow-2xl">
-            <div class="lg:w-1/2 bg-gallery-offwhite p-8 flex items-center justify-center min-h-[300px]">
-                <img id="modal-img" src="" alt="" class="max-h-[65vh] w-full object-contain shadow-art" />
+    <!-- ═══ MODAL PLEINE PAGE ════════════════════════════════════════ -->
+    <div id="modal" class="fixed inset-0 z-[70] hidden bg-white"
+         style="opacity:0;transition:opacity .35s ease">
+
+        <!-- Barre de navigation haute -->
+        <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 py-5 bg-white/90 backdrop-blur-sm border-b border-gallery-gray">
+            <button onclick="closeModal()" class="flex items-center gap-2 font-sans text-xs uppercase tracking-[.2em] text-gallery-muted hover:text-gallery-dark transition-colors">
+                <i class="ph ph-arrow-left text-base"></i> Retour au catalogue
+            </button>
+            <span id="modal-nav-counter" class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted"></span>
+            <div class="flex items-center gap-4">
+                <button onclick="modalNav(-1)" class="w-9 h-9 border border-gallery-gray flex items-center justify-center text-gallery-muted hover:border-gallery-dark hover:text-gallery-dark transition-colors" title="Précédent">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+                <button onclick="modalNav(+1)" class="w-9 h-9 border border-gallery-gray flex items-center justify-center text-gallery-muted hover:border-gallery-dark hover:text-gallery-dark transition-colors" title="Suivant">
+                    <i class="ph ph-caret-right"></i>
+                </button>
             </div>
-            <div class="lg:w-1/2 p-10 flex flex-col justify-between">
-                <div>
-                    <button onclick="closeModal()" class="mb-6 text-gallery-muted hover:text-gallery-dark transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
-                        <i class="ph ph-arrow-left"></i> Fermer
-                    </button>
-                    <p id="modal-collection" class="text-[10px] uppercase tracking-[.2em] text-gallery-gold font-medium mb-2"></p>
-                    <h2 id="modal-titre" class="font-serif text-4xl font-light text-gallery-dark mb-1"></h2>
-                    <p id="modal-style" class="font-sans text-sm text-gallery-muted mb-6"></p>
-                    <p id="modal-description" class="font-sans text-sm text-gallery-muted leading-relaxed mb-6 hidden"></p>
-                    <div class="grid grid-cols-2 gap-4 mb-6 border-t border-gallery-gray pt-6">
+        </div>
+
+        <!-- Contenu pleine page -->
+        <div class="flex flex-col lg:flex-row h-full pt-[65px]">
+
+            <!-- Image — 62% -->
+            <div class="lg:w-[62%] h-[50vh] lg:h-full art-container flex items-center justify-center bg-[#F7F5F0] relative">
+                <img id="modal-img" src="" alt=""
+                     class="art-image max-h-full max-w-full"
+                     style="max-height:82%;max-width:82%;transition:opacity .3s" />
+                <div id="modal-sold-badge" class="hidden absolute inset-0 flex items-center justify-center">
+                    <span class="text-xs uppercase tracking-[.2em] text-gallery-muted border border-gallery-muted px-6 py-2">Vendu</span>
+                </div>
+            </div>
+
+            <!-- Détails — 38% -->
+            <div class="lg:w-[38%] h-full overflow-y-auto flex flex-col justify-between p-10 lg:p-14 border-l border-gallery-gray">
+                <div class="flex flex-col gap-5 pt-2">
+                    <div>
+                        <p id="modal-collection" class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold mb-3 flex items-center gap-2">
+                            <span class="w-4 h-[1px] bg-gallery-gold inline-block"></span>
+                        </p>
+                        <h2 id="modal-titre" class="font-serif text-4xl lg:text-5xl font-light text-gallery-dark leading-tight mb-1"></h2>
+                        <p id="modal-style" class="font-sans text-xs text-gallery-muted mt-1"></p>
+                    </div>
+
+                    <p id="modal-description" class="font-sans text-sm text-gallery-muted leading-relaxed hidden border-t border-gallery-gray pt-5"></p>
+
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-gallery-gray pt-5">
                         <div>
-                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Dimensions</p>
+                            <p class="text-[9px] uppercase tracking-widest text-gallery-muted mb-1">Dimensions</p>
                             <p id="modal-dimensions" class="font-sans text-sm text-gallery-dark font-medium"></p>
                         </div>
                         <div>
-                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Format</p>
+                            <p class="text-[9px] uppercase tracking-widest text-gallery-muted mb-1">Format</p>
                             <p id="modal-format" class="font-sans text-sm text-gallery-dark font-medium"></p>
                         </div>
                         <div>
-                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Prix catalogue</p>
+                            <p class="text-[9px] uppercase tracking-widest text-gallery-muted mb-1">Prix catalogue</p>
                             <p id="modal-prix" class="font-sans text-sm text-gallery-dark font-medium"></p>
                         </div>
                         <div id="modal-promo-block" class="hidden">
-                            <p class="text-[10px] uppercase tracking-widest text-gallery-muted mb-1">Prix promo</p>
+                            <p class="text-[9px] uppercase tracking-widest text-gallery-muted mb-1">Prix promo</p>
                             <p id="modal-promo" class="font-sans text-sm text-gallery-gold font-semibold"></p>
                         </div>
                     </div>
-                    <div id="modal-couleurs" class="flex flex-wrap gap-2 mb-8"></div>
+
+                    <div id="modal-couleurs" class="flex flex-wrap gap-2 pt-1"></div>
                 </div>
-                <div class="flex flex-col gap-3">
-                    <a id="modal-contact" href="" class="w-full bg-gallery-dark text-white font-sans text-xs uppercase tracking-[.15em] font-medium py-4 text-center hover:bg-gallery-gold transition-colors">
+
+                <!-- Actions bas -->
+                <div class="flex flex-col gap-3 pt-8 border-t border-gallery-gray mt-8">
+                    <p id="modal-statut" class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted mb-1"></p>
+                    <a id="modal-contact" href=""
+                       class="w-full bg-gallery-dark text-white font-sans text-xs uppercase tracking-[.18em] font-medium py-4 text-center hover:bg-gallery-gold transition-colors">
                         Demande de renseignement
                     </a>
-                    <p id="modal-statut" class="text-center font-sans text-xs uppercase tracking-widest text-gallery-muted"></p>
+                    <p class="font-sans text-[10px] text-gallery-muted text-center">Réponse sous 24h · Livraison sécurisée</p>
                 </div>
             </div>
         </div>
@@ -565,20 +601,46 @@
       function searchArtworks(v) { activeSearch = v; applyFilters() }
       function resetFilters() { activeFilter='all'; activeColor=null; activeSearch=''; activeSort='titre'; setFilter('all'); setColor(null); }
 
-      function openModal(art) {
-        const img = art.photoUrl
-          ? `${art.photoUrl}?w=900&auto=format&fit=max`
-          : `https://placehold.co/800x1000/FAFAFA/AAAAAA?text=${encodeURIComponent(art.titre)}`
+      // ── Modal pleine page ─────────────────────────────────────────────
+      let modalList  = []   // liste courante des œuvres visibles
+      let modalIndex = 0    // index dans modalList
 
-        document.getElementById('modal-img').src = img
-        document.getElementById('modal-img').alt = art.altText || art.titre
+      function openModal(art) {
+        // Reconstruit la liste depuis les cartes visibles (ordre d'affichage)
+        const cards = [...document.querySelectorAll('.art-card')]
+        modalList = cards.map(c => {
+          try { return JSON.parse(c.getAttribute('onclick').replace(/^openModal\(/, '').replace(/\)$/, '')) }
+          catch { return null }
+        }).filter(Boolean)
+        modalIndex = modalList.findIndex(a => a._id === art._id)
+        if (modalIndex < 0) { modalList = [art]; modalIndex = 0 }
+        _fillModal(art)
+
+        const modal = document.getElementById('modal')
+        modal.classList.remove('hidden')
+        requestAnimationFrame(() => { modal.style.opacity = '1' })
+        document.body.style.overflow = 'hidden'
+      }
+
+      function _fillModal(art) {
+        const img = art.photoUrl
+          ? `${art.photoUrl}?w=1400&auto=format&fit=max`
+          : `https://placehold.co/1200x1400/F7F5F0/AAAAAA?text=${encodeURIComponent(art.titre)}`
+
+        const imgEl = document.getElementById('modal-img')
+        imgEl.style.opacity = '0'
+        imgEl.src = img
+        imgEl.alt = art.altText || art.titre
+        imgEl.onload = () => { imgEl.style.opacity = '1' }
+
+        document.getElementById('modal-collection').innerHTML =
+          `<span class="w-4 h-[1px] bg-gallery-gold inline-block mr-2"></span>${(art.collection||[]).join(' · ')}`
         document.getElementById('modal-titre').textContent      = art.titre
-        document.getElementById('modal-collection').textContent = (art.collection||[]).join(' · ')
         document.getElementById('modal-style').textContent      = (art.style||[]).join(', ')
         document.getElementById('modal-dimensions').textContent = art.dimensions || '—'
         document.getElementById('modal-format').textContent     = art.format || '—'
         document.getElementById('modal-prix').textContent       = art.prixCatalogue ? `€ ${fmt(art.prixCatalogue)}` : 'Prix sur demande'
-        document.getElementById('modal-statut').textContent     = art.statut || ''
+        document.getElementById('modal-statut').textContent     = art.statut === 'Vendu' ? '🔴 Vendu' : art.statut === 'Réservé' ? '🟡 Réservé' : '✅ Disponible'
 
         const desc = document.getElementById('modal-description')
         desc.textContent = art.description || ''
@@ -591,20 +653,32 @@
         } else promoBlock.classList.add('hidden')
 
         document.getElementById('modal-couleurs').innerHTML =
-          (art.couleurs||[]).map(c=>`<span class="text-[10px] uppercase tracking-wider border border-gallery-gray px-3 py-1 text-gallery-muted font-sans">${c}</span>`).join('')
+          (art.couleurs||[]).map(c =>
+            `<span class="text-[10px] uppercase tracking-wider border border-gallery-gray px-3 py-1 text-gallery-muted font-sans">${c}</span>`
+          ).join('')
 
         document.getElementById('modal-contact').href =
           `mailto:contact@liosettini.com?subject=Renseignement%20—%20${encodeURIComponent(art.titre)}`
 
-        const modal = document.getElementById('modal')
-        modal.classList.remove('hidden')
-        modal.classList.add('flex')
-        document.body.style.overflow = 'hidden'
+        const sold = document.getElementById('modal-sold-badge')
+        sold.classList.toggle('hidden', art.statut !== 'Vendu')
+        sold.classList.toggle('flex',   art.statut === 'Vendu')
+
+        // Compteur navigation
+        document.getElementById('modal-nav-counter').textContent =
+          modalList.length > 1 ? `${modalIndex + 1} / ${modalList.length}` : ''
+      }
+
+      function modalNav(dir) {
+        if (!modalList.length) return
+        modalIndex = (modalIndex + dir + modalList.length) % modalList.length
+        _fillModal(modalList[modalIndex])
       }
 
       function closeModal() {
-        document.getElementById('modal').classList.add('hidden')
-        document.getElementById('modal').classList.remove('flex')
+        const modal = document.getElementById('modal')
+        modal.style.opacity = '0'
+        setTimeout(() => { modal.classList.add('hidden') }, 350)
         document.body.style.overflow = ''
       }
 
@@ -628,7 +702,10 @@
       })
 
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { closeModal(); if(menuOpen) toggleMenu() }
+        const modalVisible = !document.getElementById('modal').classList.contains('hidden')
+        if (e.key === 'Escape')      { closeModal(); if(menuOpen) toggleMenu() }
+        if (e.key === 'ArrowRight' && modalVisible) modalNav(+1)
+        if (e.key === 'ArrowLeft'  && modalVisible) modalNav(-1)
       })
 
       loadArtworks()
