@@ -16,6 +16,18 @@ export default defineConfig({
         S.list()
           .title('Catalogue')
           .items([
+            // ── Artiste ─────────────────────────────────────────────
+            S.listItem()
+              .title('À propos — Artiste')
+              .icon(() => '👤')
+              .child(
+                S.document()
+                  .title('Lio Settini — Bio & Contact')
+                  .documentId('artiste-singleton')
+                  .schemaType('artiste')
+              ),
+            S.divider(),
+            // ── Toutes les œuvres ────────────────────────────────────
             S.listItem()
               .title('Toutes les œuvres')
               .icon(() => '🎨')
@@ -26,30 +38,54 @@ export default defineConfig({
                   .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
             S.divider(),
+            // ── Collections ──────────────────────────────────────────
             S.listItem()
               .title('Golf & Sport')
               .icon(() => '⛳')
               .child(
                 S.documentList()
                   .title('Golf & Sport')
-                  .filter('_type == "artwork" && "Golf" in collection')
+                  .filter('_type == "artwork" && "Golf & Sport" in collection')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
             S.listItem()
-              .title('Street Art')
-              .icon(() => '🎭')
+              .title('Féminin')
+              .icon(() => '🌸')
               .child(
                 S.documentList()
-                  .title('Street Art')
-                  .filter('_type == "artwork" && "Street Art" in collection')
+                  .title('Féminin')
+                  .filter('_type == "artwork" && "Féminin" in collection')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
             S.listItem()
-              .title('Art Brut')
-              .icon(() => '✦')
+              .title('Villes & Urbain')
+              .icon(() => '🏙️')
               .child(
                 S.documentList()
-                  .title('Art Brut')
-                  .filter('_type == "artwork" && "Art Brut" in collection')
+                  .title('Villes & Urbain')
+                  .filter('_type == "artwork" && "Villes & Urbain" in collection')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
+            S.listItem()
+              .title('Icônes')
+              .icon(() => '⭐')
+              .child(
+                S.documentList()
+                  .title('Icônes')
+                  .filter('_type == "artwork" && "Icônes" in collection')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
+              ),
+            S.listItem()
+              .title('Nature & Floral')
+              .icon(() => '🌿')
+              .child(
+                S.documentList()
+                  .title('Nature & Floral')
+                  .filter('_type == "artwork" && "Nature & Floral" in collection')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
+              ),
+            S.divider(),
+            // ── Statut ───────────────────────────────────────────────
             S.listItem()
               .title('Disponibles')
               .icon(() => '✅')
@@ -57,6 +93,7 @@ export default defineConfig({
                 S.documentList()
                   .title('Disponibles')
                   .filter('_type == "artwork" && statut == "Disponible"')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
             S.listItem()
               .title('Vendus')
@@ -65,6 +102,16 @@ export default defineConfig({
                 S.documentList()
                   .title('Vendus')
                   .filter('_type == "artwork" && statut == "Vendu"')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
+              ),
+            S.listItem()
+              .title('⭐ Hero')
+              .icon(() => '🌟')
+              .child(
+                S.documentList()
+                  .title('Œuvres dans le Hero')
+                  .filter('_type == "artwork" && featured == true')
+                  .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
           ]),
     }),

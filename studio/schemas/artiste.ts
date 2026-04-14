@@ -13,12 +13,25 @@ export const artisteType = defineType({
   fields: [
     defineField({
       name: 'photo',
-      title: 'Photo de l\'artiste',
+      title: 'Photo principale',
       type: 'image',
       options: { hotspot: true },
       fields: [
         defineField({ name: 'alt', title: 'Description (alt)', type: 'string' }),
       ],
+    }),
+
+    defineField({
+      name: 'photos',
+      title: 'Séquence de photos (2 ou 3 photos qui s\'enchaînent)',
+      description: 'Si renseigné, ces photos remplacent la photo principale et s\'animent en fondu. Idéal pour 3 portraits.',
+      type: 'array',
+      of: [{
+        type: 'image',
+        options: { hotspot: true },
+        fields: [defineField({ name: 'alt', title: 'Description', type: 'string' })],
+      }],
+      validation: Rule => Rule.max(3),
     }),
 
     defineField({
