@@ -197,62 +197,44 @@
             <!-- Ligne 1 : Collections -->
             <div class="flex overflow-x-auto no-scrollbar gap-1 pb-1">
                 <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Collection</span>
-                <button onclick="setFilter('all')" class="filter-tab active px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap border border-gallery-gray rounded-none">Tout</button>
-                <button onclick="setFilter('Golf & Sport')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Golf & Sport</button>
-                <button onclick="setFilter('Féminin')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Féminin</button>
-                <button onclick="setFilter('Villes & Urbain')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Villes & Urbain</button>
-                <button onclick="setFilter('Icônes')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Icônes</button>
-                <button onclick="setFilter('Nature & Floral')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Nature & Floral</button>
+                <button onclick="setFilter('all')" class="filter-tab active px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap border border-gallery-gray">Tout</button>
+                <button onclick="setFilter('Golf & Sport')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Golf & Sport</button>
+                <button onclick="setFilter('Féminin')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Féminin</button>
+                <button onclick="setFilter('Villes & Urbain')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Villes & Urbain</button>
+                <button onclick="setFilter('Icônes')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Icônes</button>
+                <button onclick="setFilter('Nature & Floral')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Nature & Floral</button>
             </div>
 
             <!-- Ligne 2 : Styles + Couleurs + Tri -->
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+
                 <!-- Styles -->
                 <div class="flex overflow-x-auto no-scrollbar gap-1">
                     <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Technique</span>
-                    <button onclick="setStyle('all')" class="style-tab active-style px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-dark whitespace-nowrap bg-gallery-gray rounded-none">Toutes</button>
-                    <button onclick="setStyle('Dripping')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Dripping</button>
-                    <button onclick="setStyle('Peinture au couteau')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Couteau</button>
-                    <button onclick="setStyle('Street Art / Graffiti')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Graffiti</button>
-                    <button onclick="setStyle('Pop Art')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Pop Art</button>
-                    <button onclick="setStyle('Figuratif')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Figuratif</button>
+                    <button onclick="setStyle('all')" class="style-tab active-style px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-dark whitespace-nowrap bg-gallery-gray">Toutes</button>
+                    <button onclick="setStyle('Dripping')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Dripping</button>
+                    <button onclick="setStyle('Peinture au couteau')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Couteau</button>
+                    <button onclick="setStyle('Street Art / Graffiti')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Graffiti</button>
+                    <button onclick="setStyle('Pop Art')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Pop Art</button>
+                    <button onclick="setStyle('Figuratif')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Figuratif</button>
                 </div>
 
                 <!-- Couleurs + Tri -->
-                <div class="flex items-center gap-6 shrink-0">
+                <div class="flex items-center gap-4 shrink-0">
                     <div class="flex items-center gap-2">
                         <span class="text-[9px] uppercase tracking-[.15em] text-gallery-muted hidden lg:block">Couleur</span>
-            <div class="flex items-center gap-8 w-full lg:w-auto justify-between lg:justify-end border-t border-gallery-gray lg:border-none pt-4 lg:pt-0">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="text-[10px] uppercase font-sans tracking-[.15em] text-gallery-muted mr-1 hidden lg:block">Couleur</span>
-                    <!-- Noir -->
-                    <button onclick="setColor('Noir')" class="swatch w-4 h-4 rounded-full bg-[#1A1A1A] border border-gray-200 hover:scale-125 transition-all" data-color="Noir" title="Noir"></button>
-                    <!-- Blanc · Gris -->
-                    <button onclick="setColor('Blanc/Gris')" class="swatch w-4 h-4 rounded-full border border-gray-300 hover:scale-125 transition-all" data-color="Blanc/Gris" title="Blanc · Gris"
-                            style="background:linear-gradient(135deg,#F5F5F5 50%,#9E9E9E 50%)"></button>
-                    <!-- Rose -->
-                    <button onclick="setColor('Rose')" class="swatch w-4 h-4 rounded-full bg-[#E8829A] border border-gray-200 hover:scale-125 transition-all" data-color="Rose" title="Rose"></button>
-                    <!-- Chauds : Rouge · Orange · Jaune · Ocre · Beige -->
-                    <button onclick="setColor('Chauds')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Chauds" title="Chauds — Rouge · Orange · Jaune"
-                            style="background:linear-gradient(135deg,#8B0000,#E07B39,#F0C040)"></button>
-                    <!-- Métalliques : Or · Argent -->
-                    <button onclick="setColor('Métalliques')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Métalliques" title="Métalliques — Or · Argent"
-                            style="background:linear-gradient(135deg,#C5A86D 50%,#C0C0C0 50%)"></button>
-                    <!-- Verts : Vert · Turquoise -->
-                    <button onclick="setColor('Verts')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Verts" title="Verts — Vert · Turquoise"
-                            style="background:linear-gradient(135deg,#2D6A4F 50%,#40E0D0 50%)"></button>
-                    <!-- Bleus : Bleu · Bleu Ciel · Bleu Klein -->
-                    <button onclick="setColor('Bleus')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Bleus" title="Bleus — Bleu · Bleu Ciel · Bleu Klein"
-                            style="background:linear-gradient(135deg,#002FA7,#1a3a8f,#87CEEB)"></button>
-                    <!-- Violet -->
-                    <button onclick="setColor('Violet')" class="swatch w-4 h-4 rounded-full bg-[#5B2D8E] border border-gray-200 hover:scale-125 transition-all" data-color="Violet" title="Violet"></button>
-                    <!-- Multicolore -->
-                    <button onclick="setColor('Multicolore')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Multicolore" title="Multicolore"
-                            style="background:conic-gradient(#E8829A,#F0C040,#2D6A4F,#1a3a8f,#5B2D8E,#E8829A)"></button>
-                    <!-- Reset -->
-                    <button onclick="setColor(null)" class="swatch w-4 h-4 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:scale-125 transition-all" title="Tout afficher">
-                        <i class="ph ph-x text-[8px] text-gallery-muted"></i>
-                    </button>
+                        <button onclick="setColor('Noir')" class="swatch w-4 h-4 rounded-full bg-[#1A1A1A] border border-gray-200 hover:scale-125 transition-all" data-color="Noir" title="Noir"></button>
+                        <button onclick="setColor('Blanc/Gris')" class="swatch w-4 h-4 rounded-full border border-gray-300 hover:scale-125 transition-all" data-color="Blanc/Gris" title="Blanc · Gris" style="background:linear-gradient(135deg,#F5F5F5 50%,#9E9E9E 50%)"></button>
+                        <button onclick="setColor('Rose')" class="swatch w-4 h-4 rounded-full bg-[#E8829A] border border-gray-200 hover:scale-125 transition-all" data-color="Rose" title="Rose"></button>
+                        <button onclick="setColor('Chauds')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Chauds" title="Chauds — Rouge · Orange · Jaune" style="background:linear-gradient(135deg,#8B0000,#E07B39,#F0C040)"></button>
+                        <button onclick="setColor('Métalliques')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Métalliques" title="Or · Argent" style="background:linear-gradient(135deg,#C5A86D 50%,#C0C0C0 50%)"></button>
+                        <button onclick="setColor('Verts')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Verts" title="Vert · Turquoise" style="background:linear-gradient(135deg,#2D6A4F 50%,#40E0D0 50%)"></button>
+                        <button onclick="setColor('Bleus')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Bleus" title="Bleu · Bleu Klein · Bleu Ciel" style="background:linear-gradient(135deg,#002FA7,#1a3a8f,#87CEEB)"></button>
+                        <button onclick="setColor('Violet')" class="swatch w-4 h-4 rounded-full bg-[#5B2D8E] border border-gray-200 hover:scale-125 transition-all" data-color="Violet" title="Violet"></button>
+                        <button onclick="setColor('Multicolore')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all" data-color="Multicolore" title="Multicolore" style="background:conic-gradient(#E8829A,#F0C040,#2D6A4F,#1a3a8f,#5B2D8E,#E8829A)"></button>
+                        <button onclick="setColor(null)" class="swatch w-4 h-4 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:scale-125 transition-all" title="Réinitialiser">
+                            <i class="ph ph-x text-[8px] text-gallery-muted"></i>
+                        </button>
                     </div>
                     <select onchange="setSort(this.value)" class="text-[11px] uppercase tracking-[.15em] font-medium text-gallery-dark bg-transparent outline-none cursor-pointer">
                         <option value="titre">A → Z</option>
@@ -261,6 +243,7 @@
                         <option value="promo">Promos</option>
                     </select>
                 </div>
+
             </div>
         </div>
     </div>
