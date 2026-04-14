@@ -191,18 +191,26 @@
                 <button onclick="setFilter('Féminin')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Féminin</button>
             </div>
             <div class="flex items-center gap-8 w-full lg:w-auto justify-between lg:justify-end border-t border-gallery-gray lg:border-none pt-4 lg:pt-0">
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[10px] uppercase font-sans tracking-[.15em] text-gallery-muted mr-1 hidden lg:block">Couleur</span>
-                    <button onclick="setColor('Noir')" class="swatch w-4 h-4 rounded-full bg-[#1A1A1A] border border-gray-200 hover:scale-125 transition-all" data-color="Noir" title="Noir"></button>
-                    <button onclick="setColor('Blanc')" class="swatch w-4 h-4 rounded-full bg-[#F0F0F0] border border-gray-300 hover:scale-125 transition-all" data-color="Blanc" title="Blanc"></button>
-                    <button onclick="setColor('Or')" class="swatch w-4 h-4 rounded-full bg-[#C5A86D] border border-gray-200 hover:scale-125 transition-all" data-color="Or" title="Or"></button>
-                    <button onclick="setColor('Rose')" class="swatch w-4 h-4 rounded-full bg-[#E8829A] border border-gray-200 hover:scale-125 transition-all" data-color="Rose" title="Rose"></button>
-                    <button onclick="setColor('Rouge')" class="swatch w-4 h-4 rounded-full bg-[#8B0000] border border-gray-200 hover:scale-125 transition-all" data-color="Rouge" title="Rouge"></button>
-                    <button onclick="setColor('Bleu')" class="swatch w-4 h-4 rounded-full bg-[#1a3a8f] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu" title="Bleu"></button>
-                    <button onclick="setColor('Bleu Klein')" class="swatch w-4 h-4 rounded-full bg-[#002FA7] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu Klein" title="Bleu Klein"></button>
-                    <button onclick="setColor('Vert')" class="swatch w-4 h-4 rounded-full bg-[#2D6A4F] border border-gray-200 hover:scale-125 transition-all" data-color="Vert" title="Vert"></button>
-                    <button onclick="setColor('Violet')" class="swatch w-4 h-4 rounded-full bg-[#5B2D8E] border border-gray-200 hover:scale-125 transition-all" data-color="Violet" title="Violet"></button>
-                    <button onclick="setColor(null)" class="swatch w-4 h-4 rounded-full bg-white border border-gray-300 flex items-center justify-center" title="Effacer filtre couleur">
+                    <button onclick="setColor('Noir')"        class="swatch w-4 h-4 rounded-full bg-[#1A1A1A] border border-gray-200 hover:scale-125 transition-all" data-color="Noir"        title="Noir"></button>
+                    <button onclick="setColor('Blanc')"       class="swatch w-4 h-4 rounded-full bg-[#F0F0F0] border border-gray-300 hover:scale-125 transition-all" data-color="Blanc"       title="Blanc"></button>
+                    <button onclick="setColor('Gris')"        class="swatch w-4 h-4 rounded-full bg-[#9E9E9E] border border-gray-200 hover:scale-125 transition-all" data-color="Gris"        title="Gris"></button>
+                    <button onclick="setColor('Or')"          class="swatch w-4 h-4 rounded-full bg-[#C5A86D] border border-gray-200 hover:scale-125 transition-all" data-color="Or"          title="Or"></button>
+                    <button onclick="setColor('Argent')"      class="swatch w-4 h-4 rounded-full bg-[#C0C0C0] border border-gray-200 hover:scale-125 transition-all" data-color="Argent"      title="Argent"></button>
+                    <button onclick="setColor('Rose')"        class="swatch w-4 h-4 rounded-full bg-[#E8829A] border border-gray-200 hover:scale-125 transition-all" data-color="Rose"        title="Rose"></button>
+                    <button onclick="setColor('Rouge')"       class="swatch w-4 h-4 rounded-full bg-[#8B0000] border border-gray-200 hover:scale-125 transition-all" data-color="Rouge"       title="Rouge"></button>
+                    <button onclick="setColor('Orange')"      class="swatch w-4 h-4 rounded-full bg-[#E07B39] border border-gray-200 hover:scale-125 transition-all" data-color="Orange"      title="Orange"></button>
+                    <button onclick="setColor('Jaune')"       class="swatch w-4 h-4 rounded-full bg-[#F0C040] border border-gray-200 hover:scale-125 transition-all" data-color="Jaune"       title="Jaune"></button>
+                    <button onclick="setColor('Vert')"        class="swatch w-4 h-4 rounded-full bg-[#2D6A4F] border border-gray-200 hover:scale-125 transition-all" data-color="Vert"        title="Vert"></button>
+                    <button onclick="setColor('Bleu')"        class="swatch w-4 h-4 rounded-full bg-[#1a3a8f] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu"        title="Bleu"></button>
+                    <button onclick="setColor('Bleu Ciel')"   class="swatch w-4 h-4 rounded-full bg-[#87CEEB] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu Ciel"   title="Bleu Ciel"></button>
+                    <button onclick="setColor('Bleu Klein')"  class="swatch w-4 h-4 rounded-full bg-[#002FA7] border border-gray-200 hover:scale-125 transition-all" data-color="Bleu Klein"  title="Bleu Klein"></button>
+                    <button onclick="setColor('Violet')"      class="swatch w-4 h-4 rounded-full bg-[#5B2D8E] border border-gray-200 hover:scale-125 transition-all" data-color="Violet"      title="Violet"></button>
+                    <button onclick="setColor('Turquoise')"   class="swatch w-4 h-4 rounded-full bg-[#40E0D0] border border-gray-200 hover:scale-125 transition-all" data-color="Turquoise"   title="Turquoise"></button>
+                    <button onclick="setColor('Multicolore')" class="swatch w-4 h-4 rounded-full border border-gray-200 hover:scale-125 transition-all"              data-color="Multicolore" title="Multicolore"
+                            style="background:linear-gradient(135deg,#E8829A,#F0C040,#1a3a8f,#2D6A4F)"></button>
+                    <button onclick="setColor(null)" class="swatch w-4 h-4 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:scale-125 transition-all" title="Effacer filtre couleur">
                         <i class="ph ph-x text-[8px] text-gallery-muted"></i>
                     </button>
                 </div>
@@ -569,7 +577,7 @@
       function applyFilters() {
         let f = [...allArtworks]
         if (activeFilter !== 'all') f = f.filter(a => (a.collection||[]).includes(activeFilter))
-        if (activeColor) f = f.filter(a => (a.couleurs||[]).some(c => c.toLowerCase().includes(activeColor.toLowerCase())))
+        if (activeColor) f = f.filter(a => (a.couleurs||[]).some(c => c.toLowerCase() === activeColor.toLowerCase()))
         if (activeSearch) {
           const q = activeSearch.toLowerCase()
           f = f.filter(a =>
