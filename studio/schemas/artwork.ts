@@ -11,17 +11,19 @@ const COULEURS = [
 ]
 
 const STYLES = [
-  'Abstrait', 'Figuratif', 'Portrait',
-  'Pop Art', 'Art Brut', 'Graffiti',
-  'Dripping', 'Floral', 'Mouvement',
-  'Texturé', 'Expressif', 'Collage',
-  'Mixte', 'Urbain', 'Sculptural',
-  'Cinéma', 'Monumental',
+  'Dripping',
+  'Peinture au couteau',
+  'Street Art / Graffiti',
+  'Pop Art',
+  'Figuratif',
 ]
 
 const COLLECTIONS = [
-  'Street Art', 'Golf', 'Féminin',
-  'Point Rose', 'Villes', 'Art Brut',
+  'Golf & Sport',
+  'Féminin',
+  'Villes & Urbain',
+  'Icônes',
+  'Nature & Floral',
 ]
 
 const AMBIANCES = [

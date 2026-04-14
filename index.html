@@ -136,15 +136,24 @@
         </button>
         <div class="flex flex-col justify-center h-full px-16 gap-6">
             <img src="/logo.png" alt="Lio Settini" class="h-12 w-auto mb-4 self-start object-contain" />
-            <h2 class="font-serif text-5xl font-light text-gallery-dark mb-2">Collections</h2>
-            <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Toutes les œuvres</button>
-            <button onclick="setFilter('Street Art');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Street Art</button>
-            <button onclick="setFilter('Golf');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
-            <button onclick="setFilter('Art Brut');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Art Brut</button>
-            <button onclick="setFilter('Villes');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Villes</button>
-            <button onclick="setFilter('Point Rose');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Point Rose</button>
-            <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
-            <a href="mailto:contact@liosettini.com" class="mt-6 font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
+            <div class="flex flex-col gap-1 mb-2">
+              <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-1">Collections</p>
+              <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Toutes les œuvres</button>
+              <button onclick="setFilter('Golf & Sport');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
+              <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
+              <button onclick="setFilter('Villes & Urbain');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Villes & Urbain</button>
+              <button onclick="setFilter('Icônes');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Icônes</button>
+              <button onclick="setFilter('Nature & Floral');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Nature & Floral</button>
+            </div>
+            <div class="flex flex-col gap-1 border-t border-gallery-gray pt-4">
+              <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-1">Techniques</p>
+              <button onclick="setStyle('Dripping');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Dripping</button>
+              <button onclick="setStyle('Peinture au couteau');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Peinture au couteau</button>
+              <button onclick="setStyle('Street Art / Graffiti');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Street Art / Graffiti</button>
+              <button onclick="setStyle('Pop Art');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Pop Art</button>
+              <button onclick="setStyle('Figuratif');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Figuratif</button>
+            </div>
+            <a href="mailto:contact@liosettini.com" class="mt-4 font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
         </div>
     </div>
 
@@ -182,17 +191,37 @@
     </section>
 
     <!-- ═══ FILTER BAR ═══════════════════════════════════════════════ -->
-    <div id="catalog" class="sticky top-20 z-40 bg-white/95 backdrop-blur-sm border-y border-gallery-gray py-4 transition-all">
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col lg:flex-row justify-between items-center gap-4">
-            <div class="flex overflow-x-auto w-full lg:w-auto no-scrollbar gap-8 pb-1 lg:pb-0">
-                <button onclick="setFilter('all')" class="filter-tab active text-[11px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap">Tout</button>
-                <button onclick="setFilter('Street Art')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Street Art</button>
-                <button onclick="setFilter('Golf')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Golf & Sport</button>
-                <button onclick="setFilter('Art Brut')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Art Brut</button>
-                <button onclick="setFilter('Villes')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Villes</button>
-                <button onclick="setFilter('Point Rose')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Point Rose</button>
-                <button onclick="setFilter('Féminin')" class="filter-tab text-[11px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap">Féminin</button>
+    <div id="catalog" class="sticky top-20 z-40 bg-white/95 backdrop-blur-sm border-y border-gallery-gray py-3 transition-all">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col gap-3">
+
+            <!-- Ligne 1 : Collections -->
+            <div class="flex overflow-x-auto no-scrollbar gap-1 pb-1">
+                <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Collection</span>
+                <button onclick="setFilter('all')" class="filter-tab active px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap border border-gallery-gray rounded-none">Tout</button>
+                <button onclick="setFilter('Golf & Sport')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Golf & Sport</button>
+                <button onclick="setFilter('Féminin')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Féminin</button>
+                <button onclick="setFilter('Villes & Urbain')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Villes & Urbain</button>
+                <button onclick="setFilter('Icônes')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Icônes</button>
+                <button onclick="setFilter('Nature & Floral')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray rounded-none">Nature & Floral</button>
             </div>
+
+            <!-- Ligne 2 : Styles + Couleurs + Tri -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
+                <!-- Styles -->
+                <div class="flex overflow-x-auto no-scrollbar gap-1">
+                    <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Technique</span>
+                    <button onclick="setStyle('all')" class="style-tab active-style px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-dark whitespace-nowrap bg-gallery-gray rounded-none">Toutes</button>
+                    <button onclick="setStyle('Dripping')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Dripping</button>
+                    <button onclick="setStyle('Peinture au couteau')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Couteau</button>
+                    <button onclick="setStyle('Street Art / Graffiti')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Graffiti</button>
+                    <button onclick="setStyle('Pop Art')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Pop Art</button>
+                    <button onclick="setStyle('Figuratif')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap bg-transparent border border-gallery-gray rounded-none">Figuratif</button>
+                </div>
+
+                <!-- Couleurs + Tri -->
+                <div class="flex items-center gap-6 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[9px] uppercase tracking-[.15em] text-gallery-muted hidden lg:block">Couleur</span>
             <div class="flex items-center gap-8 w-full lg:w-auto justify-between lg:justify-end border-t border-gallery-gray lg:border-none pt-4 lg:pt-0">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <span class="text-[10px] uppercase font-sans tracking-[.15em] text-gallery-muted mr-1 hidden lg:block">Couleur</span>
@@ -224,13 +253,14 @@
                     <button onclick="setColor(null)" class="swatch w-4 h-4 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:scale-125 transition-all" title="Tout afficher">
                         <i class="ph ph-x text-[8px] text-gallery-muted"></i>
                     </button>
+                    </div>
+                    <select onchange="setSort(this.value)" class="text-[11px] uppercase tracking-[.15em] font-medium text-gallery-dark bg-transparent outline-none cursor-pointer">
+                        <option value="titre">A → Z</option>
+                        <option value="prixAsc">Prix ↑</option>
+                        <option value="prixDesc">Prix ↓</option>
+                        <option value="promo">Promos</option>
+                    </select>
                 </div>
-                <select onchange="setSort(this.value)" class="text-[11px] uppercase tracking-[.15em] font-medium text-gallery-dark bg-transparent outline-none cursor-pointer">
-                    <option value="titre">A → Z</option>
-                    <option value="prixAsc">Prix ↑</option>
-                    <option value="prixDesc">Prix ↓</option>
-                    <option value="promo">Promos</option>
-                </select>
             </div>
         </div>
     </div>
@@ -380,7 +410,8 @@
     <!-- ═══ JAVASCRIPT ═══════════════════════════════════════════════ -->
     <script>
       let allArtworks  = []
-      let activeFilter = 'all'
+      let activeFilter = 'all'   // collection
+      let activeStyle  = 'all'   // technique
       let activeColor  = null
       let activeSearch = ''
       let activeSort   = 'titre'
@@ -590,6 +621,7 @@
       function applyFilters() {
         let f = [...allArtworks]
         if (activeFilter !== 'all') f = f.filter(a => (a.collection||[]).includes(activeFilter))
+        if (activeStyle  !== 'all') f = f.filter(a => (a.style||[]).includes(activeStyle))
         if (activeColor) {
           const COLOR_GROUPS = {
             'Noir':        ['Noir'],
@@ -619,7 +651,7 @@
         else f.sort((a,b) => (a.titre||'').localeCompare(b.titre||'','fr'))
 
         // Sections uniquement si aucun filtre actif
-        const grouped = activeFilter === 'all' && !activeColor && !activeSearch && activeSort === 'titre'
+        const grouped = activeFilter === 'all' && activeStyle === 'all' && !activeColor && !activeSearch && activeSort === 'titre'
         renderArtworks(f, grouped)
       }
 
@@ -645,9 +677,25 @@
         applyFilters()
       }
 
+      function setStyle(s) {
+        activeStyle = s
+        document.querySelectorAll('.style-tab').forEach(t => {
+          const match = t.getAttribute('onclick')?.includes(`'${s}'`) || (s === 'all' && t.getAttribute('onclick')?.includes("'all'"))
+          t.classList.toggle('active-style', match)
+          t.classList.toggle('bg-gallery-gray', match)
+          t.classList.toggle('text-gallery-dark', match)
+          t.classList.toggle('text-gallery-muted', !match)
+        })
+        window.scrollTo(0, 0)
+        applyFilters()
+      }
+
       function setSort(v) { activeSort = v; applyFilters() }
       function searchArtworks(v) { activeSearch = v; applyFilters() }
-      function resetFilters() { activeFilter='all'; activeColor=null; activeSearch=''; activeSort='titre'; setFilter('all'); setColor(null); }
+      function resetFilters() {
+        activeFilter='all'; activeStyle='all'; activeColor=null; activeSearch=''; activeSort='titre';
+        setFilter('all'); setStyle('all'); setColor(null);
+      }
 
       // ── Modal pleine page ─────────────────────────────────────────────
       let modalList  = []   // liste courante des œuvres visibles
