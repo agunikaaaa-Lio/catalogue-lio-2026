@@ -597,6 +597,9 @@
           t.classList.toggle('text-gallery-muted', !match)
         })
         applyFilters()
+        // Remonte au début du catalogue
+        const catalog = document.getElementById('catalog')
+        if (catalog) window.scrollTo({ top: catalog.offsetTop - 10, behavior: 'smooth' })
       }
 
       function setColor(color) {
