@@ -219,11 +219,14 @@
     <!-- ═══ GRID ════════════════════════════════════════════════════ -->
     <main class="max-w-[1600px] mx-auto px-6 lg:px-12 py-16">
         <div id="results-count" class="font-sans text-xs uppercase tracking-widest text-gallery-muted mb-8"></div>
-        <div id="artwork-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-20">
-            <div class="skeleton aspect-[3/4]"></div>
-            <div class="skeleton aspect-[3/4]"></div>
-            <div class="skeleton aspect-[3/4]"></div>
-            <div class="skeleton aspect-[3/4]"></div>
+        <div id="artwork-grid">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-16">
+                <div class="skeleton aspect-[4/5]"></div>
+                <div class="skeleton aspect-[4/5]"></div>
+                <div class="skeleton col-span-full aspect-[16/6]"></div>
+                <div class="skeleton aspect-[4/5]"></div>
+                <div class="skeleton aspect-[4/5]"></div>
+            </div>
         </div>
         <div id="no-results" class="hidden text-center py-24">
             <p class="font-serif text-3xl text-gallery-muted mb-4">Aucune œuvre trouvée</p>
@@ -340,7 +343,7 @@
             document.getElementById('hero-img').src = `${heroArt.photoUrl}?w=2000&auto=format&fit=crop`
           }
 
-          renderArtworks(allArtworks)
+          renderArtworks(allArtworks, true)
         } catch(e) {
           document.getElementById('artwork-grid').innerHTML = `
             <div class="col-span-full text-center py-16 col-span-4">
@@ -350,7 +353,126 @@
         }
       }
 
-      function renderArtworks(artworks) {
+      // ── Helpers cards ────────────────────────────────────────────────
+      function cardImg(art, w) {
+        return art.photoUrl
+          ? `${art.photoUrl}?w=${w}&auto=format&fit=max`
+          : `https://placehold.co/${w}x${Math.round(w*1.25)}/F7F5F0/AAAAAA?text=${encodeURIComponent(art.titre)}`
+      }
+
+      function cardPrix(art) {
+        const hasPromo = art.prixPromo && art.prixPromo < art.prixCatalogue
+        return hasPromo
+          ? `<span class="line-through text-gallery-muted mr-1.5">€ ${fmt(art.prixCatalogue)}</span><span class="text-gallery-gold font-semibold">€ ${fmt(art.prixPromo)}</span>`
+          : `€ ${fmt(art.prixCatalogue)}`
+      }
+
+      function cardSold(art) {
+        return art.statut === 'Vendu'
+          ? `<div class="absolute inset-0 bg-white/70 z-10 flex items-center justify-center">
+               <span class="text-[10px] uppercase tracking-[.2em] text-gallery-muted border border-gallery-muted px-4 py-1.5">Vendu</span>
+             </div>` : ''
+      }
+
+      // Carte standard 1/2 largeur
+      function cardSmall(art, delay) {
+        const img = cardImg(art, 700)
+        return `
+        <article class="art-card group flex flex-col gap-4 cursor-pointer fade-in" style="animation-delay:${delay}s"
+                 onclick='openModal(${JSON.stringify(art)})'>
+          <div class="relative shadow-sm group-hover:shadow-hover transition-shadow duration-500">
+            ${cardSold(art)}
+            <div class="art-container w-full aspect-[4/5]">
+              <img src="${img}" alt="${(art.altText||art.titre).replace(/"/g,'')}" loading="lazy"
+                   class="art-image" style="max-height:84%" />
+            </div>
+            <button class="inquire-btn absolute bottom-5 left-1/2 -translate-x-1/2 bg-white px-6 py-2.5 text-[10px] uppercase tracking-[.15em] font-medium border border-gallery-gray shadow-md z-10 hover:bg-gallery-dark hover:text-white transition-colors whitespace-nowrap">
+              Voir l'œuvre
+            </button>
+          </div>
+          <div class="border-t border-gallery-gray pt-3 flex justify-between items-start">
+            <div class="flex-1 min-w-0 pr-3">
+              <h2 class="font-serif text-xl text-gallery-dark leading-snug mb-0.5 group-hover:text-gallery-gold transition-colors truncate">${art.titre}</h2>
+              <p class="font-sans text-[10px] uppercase tracking-[.1em] text-gallery-muted">${(art.collection||[]).join(' · ')}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-sans text-xs text-gallery-dark">${cardPrix(art)}</p>
+              <p class="font-sans text-[10px] text-gallery-muted mt-0.5">${art.dimensions||''}</p>
+            </div>
+          </div>
+        </article>`
+      }
+
+      // Carte hero pleine largeur (image gauche + texte droite)
+      function cardHero(art, delay) {
+        const img = cardImg(art, 1200)
+        return `
+        <article class="art-card group col-span-full cursor-pointer fade-in" style="animation-delay:${delay}s"
+                 onclick='openModal(${JSON.stringify(art)})'>
+          <div class="flex flex-col lg:flex-row shadow-art group-hover:shadow-hover transition-shadow duration-500">
+            <div class="relative lg:w-[58%] overflow-hidden">
+              ${cardSold(art)}
+              <div class="art-container w-full aspect-[4/3] lg:aspect-auto lg:h-[65vh]">
+                <img src="${img}" alt="${(art.altText||art.titre).replace(/"/g,'')}" loading="lazy"
+                     class="art-image" style="max-height:90%" />
+              </div>
+            </div>
+            <div class="lg:w-[42%] flex flex-col justify-center p-10 lg:p-16 gap-5 bg-[#F7F5F0] border-t lg:border-t-0 lg:border-l border-gallery-gray">
+              <p class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold flex items-center gap-2">
+                <span class="w-5 h-[1px] bg-gallery-gold inline-block"></span>
+                ${(art.collection||[]).join(' · ')}
+              </p>
+              <h2 class="font-serif text-4xl lg:text-5xl font-light text-gallery-dark leading-tight group-hover:text-gallery-gold transition-colors">${art.titre}</h2>
+              ${art.description ? `<p class="font-sans text-sm text-gallery-muted leading-relaxed">${art.description}</p>` : ''}
+              <div class="border-t border-gallery-gray pt-5 flex flex-col gap-1">
+                <p class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted">${[art.dimensions, art.format].filter(Boolean).join(' · ')}</p>
+                <p class="font-sans text-base text-gallery-dark">${cardPrix(art)}</p>
+              </div>
+              <span class="self-start font-sans text-xs uppercase tracking-[.15em] font-medium border-b border-gallery-dark pb-1 group-hover:text-gallery-gold group-hover:border-gallery-gold transition-colors">
+                Voir l'œuvre
+              </span>
+            </div>
+          </div>
+        </article>`
+      }
+
+      // ── Header de section (une collection) ───────────────────────────
+      function sectionHeader(name, count) {
+        return `
+        <div class="col-span-full flex items-center gap-8 py-6 mt-8 border-t border-gallery-gray">
+          <h3 class="font-serif text-3xl lg:text-4xl font-light text-gallery-dark whitespace-nowrap">${name}</h3>
+          <div class="flex-1 h-[1px] bg-gallery-gray"></div>
+          <span class="font-sans text-[10px] uppercase tracking-[.2em] text-gallery-muted whitespace-nowrap">${count} œuvre${count>1?'s':''}</span>
+        </div>`
+      }
+
+      // ── Render avec rythme éditorial : 2 petites → 1 hero → 2 petites → … ──
+      function renderSection(artworks, startDelay) {
+        let html = ''
+        let i = 0, delay = startDelay
+        // On choisit la carte hero toutes les 5 cartes (positions 2, 7, 12…)
+        // Algorithme : on remplit un "buffer" de 2, puis on insère un hero, etc.
+        while (i < artworks.length) {
+          // 2 cartes standard
+          const pair = artworks.slice(i, i + 2)
+          for (const art of pair) {
+            html += cardSmall(art, Math.min(delay, 0.6))
+            delay += 0.06
+          }
+          i += 2
+
+          // 1 hero si il reste des œuvres
+          if (i < artworks.length) {
+            html += cardHero(artworks[i], Math.min(delay, 0.6))
+            delay += 0.08
+            i++
+          }
+        }
+        return html
+      }
+
+      // ── Render principal ──────────────────────────────────────────────
+      function renderArtworks(artworks, grouped) {
         const grid     = document.getElementById('artwork-grid')
         const noResult = document.getElementById('no-results')
         const count    = document.getElementById('results-count')
@@ -364,88 +486,38 @@
         noResult.classList.add('hidden')
         count.textContent = `${artworks.length} œuvre${artworks.length > 1 ? 's' : ''}`
 
-        grid.innerHTML = artworks.map((art, i) => {
-          const img = art.photoUrl
-            ? `${art.photoUrl}?w=600&auto=format&fit=max`
-            : `https://placehold.co/600x750/FAFAFA/AAAAAA?text=${encodeURIComponent(art.titre)}`
-
-          const hasPromo = art.prixPromo && art.prixPromo < art.prixCatalogue
-          const isSold   = art.statut === 'Vendu'
-
-          const prix = hasPromo
-            ? `<span class="line-through text-gallery-muted mr-1.5">€ ${fmt(art.prixCatalogue)}</span><span class="text-gallery-gold font-semibold">€ ${fmt(art.prixPromo)}</span>`
-            : `€ ${fmt(art.prixCatalogue)}`
-
-          const badge = art.featured
-            ? `<div class="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-white/90 px-2.5 py-1 shadow-sm">
-                 <div class="w-1.5 h-1.5 rounded-full bg-gallery-gold"></div>
-                 <span class="font-sans text-[9px] uppercase tracking-[.2em]">Coup de cœur</span>
-               </div>` : ''
-
-          const sold = isSold
-            ? `<div class="absolute inset-0 bg-white/70 z-10 flex items-center justify-center">
-                 <span class="text-[10px] uppercase tracking-[.2em] text-gallery-muted border border-gallery-muted px-4 py-1.5">Vendu</span>
-               </div>` : ''
-
-          // Editorial full-width card for featured artworks
-          if (art.featured) {
-            return `
-            <article class="art-card group col-span-full cursor-pointer fade-in" style="animation-delay:${Math.min(i * .04, .5)}s"
-                     onclick='openModal(${JSON.stringify(art)})'>
-              <div class="flex flex-col lg:flex-row gap-0 shadow-art group-hover:shadow-hover transition-shadow duration-500">
-                <div class="relative lg:w-3/5 bg-gallery-offwhite overflow-hidden">
-                  ${sold}
-                  <div class="art-container w-full aspect-[4/3] lg:aspect-auto lg:h-[60vh]">
-                    <img src="${img}" alt="${(art.altText || art.titre).replace(/"/g,'')}" loading="lazy"
-                         class="art-image w-full h-full object-cover" />
-                  </div>
-                </div>
-                <div class="lg:w-2/5 bg-gallery-offwhite flex flex-col justify-center p-10 lg:p-16 gap-6 border-t lg:border-t-0 lg:border-l border-gallery-gray">
-                  <div>
-                    <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-gold mb-3 flex items-center gap-2">
-                      <span class="w-4 h-[1px] bg-gallery-gold inline-block"></span> Coup de cœur
-                    </p>
-                    <h2 class="font-serif text-4xl lg:text-5xl font-light text-gallery-dark leading-tight mb-2 group-hover:text-gallery-gold transition-colors">${art.titre}</h2>
-                    <p class="font-sans text-[10px] uppercase tracking-[.15em] text-gallery-muted mb-6">${(art.collection||[]).join(' · ')}</p>
-                    ${art.description ? `<p class="font-sans text-sm text-gallery-muted leading-relaxed mb-6">${art.description}</p>` : ''}
-                  </div>
-                  <div class="flex flex-col gap-1 border-t border-gallery-gray pt-6">
-                    <p class="font-sans text-[10px] uppercase tracking-widest text-gallery-muted">${art.dimensions||''} · ${art.format||''}</p>
-                    <p class="font-sans text-base text-gallery-dark mt-1">${prix}</p>
-                  </div>
-                  <button class="self-start font-sans text-xs uppercase tracking-[.15em] font-medium border-b border-gallery-dark pb-1 hover:text-gallery-gold hover:border-gallery-gold transition-colors mt-2">
-                    Voir l'œuvre
-                  </button>
-                </div>
-              </div>
-            </article>`
+        // Mode sections (vue "Tout" sans filtre actif)
+        if (grouped) {
+          const COLLECTIONS = ['Street Art', 'Golf', 'Art Brut', 'Villes', 'Point Rose', 'Féminin']
+          // Groupe par première collection
+          const sections = {}
+          const other = []
+          for (const art of artworks) {
+            const col = (art.collection||[]).find(c => COLLECTIONS.includes(c))
+            if (col) { (sections[col] = sections[col]||[]).push(art) }
+            else other.push(art)
           }
+          if (other.length) sections['Autres'] = other
 
-          return `
-          <article class="art-card group flex flex-col gap-4 cursor-pointer fade-in" style="animation-delay:${Math.min(i * .04, .5)}s"
-                   onclick='openModal(${JSON.stringify(art)})'>
-            <div class="relative bg-gallery-offwhite p-5 shadow-sm group-hover:shadow-hover transition-shadow duration-500">
-              ${badge}${sold}
-              <div class="art-container w-full aspect-[4/5]">
-                <img src="${img}" alt="${(art.altText || art.titre).replace(/"/g,'')}" loading="lazy"
-                     class="art-image" style="max-height:84%" />
-              </div>
-              <button class="inquire-btn absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur px-6 py-2.5 text-[10px] uppercase tracking-[.15em] font-medium border border-gallery-gray shadow-md z-10 hover:bg-gallery-dark hover:text-white transition-colors whitespace-nowrap">
-                Voir l'œuvre
-              </button>
-            </div>
-            <div class="border-t border-gallery-gray pt-3 flex justify-between items-start">
-              <div class="flex-1 min-w-0 pr-3">
-                <h2 class="font-serif text-xl text-gallery-dark leading-snug mb-0.5 group-hover:text-gallery-gold transition-colors truncate">${art.titre}</h2>
-                <p class="font-sans text-[10px] uppercase tracking-[.1em] text-gallery-muted">${(art.collection||[]).join(' · ')}</p>
-              </div>
-              <div class="text-right shrink-0">
-                <p class="font-sans text-xs text-gallery-dark">${prix}</p>
-                <p class="font-sans text-[10px] text-gallery-muted mt-0.5">${art.dimensions||''}</p>
-              </div>
-            </div>
-          </article>`
-        }).join('')
+          let html = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-16">'
+          let delay = 0
+          for (const col of [...COLLECTIONS, 'Autres']) {
+            const arts = sections[col]
+            if (!arts || !arts.length) continue
+            html += sectionHeader(col, arts.length)
+            html += renderSection(arts, delay)
+            delay += arts.length * 0.04
+          }
+          html += '</div>'
+          grid.innerHTML = html
+
+        } else {
+          // Mode filtré : grille 2 colonnes + rythme hero, sans header de section
+          let html = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-16">'
+          html += renderSection(artworks, 0)
+          html += '</div>'
+          grid.innerHTML = html
+        }
       }
 
       function fmt(n) { return n ? n.toLocaleString('fr-FR') : '—' }
@@ -466,7 +538,10 @@
         else if (activeSort === 'prixDesc') f.sort((a,b) => (b.prixCatalogue||0)-(a.prixCatalogue||0))
         else if (activeSort === 'promo')    f = f.filter(a=>a.prixPromo).sort((a,b)=>(a.prixPromo||0)-(b.prixPromo||0))
         else f.sort((a,b) => (a.titre||'').localeCompare(b.titre||'','fr'))
-        renderArtworks(f)
+
+        // Sections uniquement si aucun filtre actif
+        const grouped = activeFilter === 'all' && !activeColor && !activeSearch && activeSort === 'titre'
+        renderArtworks(f, grouped)
       }
 
       function setFilter(col) {
