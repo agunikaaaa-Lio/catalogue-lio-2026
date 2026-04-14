@@ -439,7 +439,8 @@
         const img = cardImg(art, 700)
         return `
         <article class="art-card group flex flex-col gap-4 cursor-pointer fade-in" style="animation-delay:${delay}s"
-                 onclick='openModal(${JSON.stringify(art)})'>
+                 onclick="openModal('${art._id}')"
+                 data-id="${art._id}">
           <div class="relative shadow-sm group-hover:shadow-hover transition-shadow duration-500">
             ${cardSold(art)}
             <div class="art-container w-full aspect-[4/5]">
@@ -468,7 +469,8 @@
         const img = cardImg(art, 1200)
         return `
         <article class="art-card group col-span-full cursor-pointer fade-in" style="animation-delay:${delay}s"
-                 onclick='openModal(${JSON.stringify(art)})'>
+                 onclick="openModal('${art._id}')"
+                 data-id="${art._id}">
           <div class="flex flex-col lg:flex-row shadow-art group-hover:shadow-hover transition-shadow duration-500">
             <div class="relative lg:w-[58%] overflow-hidden">
               ${cardSold(art)}
@@ -648,12 +650,18 @@
       let modalList  = []   // liste courante des œuvres visibles
       let modalIndex = 0    // index dans modalList
 
-      function openModal(art) {
+      function openModal(idOrArt) {
+        // Accepte un _id (string) ou un objet artwork
+        const art = typeof idOrArt === 'string'
+          ? allArtworks.find(a => a._id === idOrArt)
+          : idOrArt
+        if (!art) return
+
         // Reconstruit la liste depuis les cartes visibles (ordre d'affichage)
         const cards = [...document.querySelectorAll('.art-card')]
         modalList = cards.map(c => {
-          try { return JSON.parse(c.getAttribute('onclick').replace(/^openModal\(/, '').replace(/\)$/, '')) }
-          catch { return null }
+          const id = c.getAttribute('data-id')
+          return id ? allArtworks.find(a => a._id === id) : null
         }).filter(Boolean)
         modalIndex = modalList.findIndex(a => a._id === art._id)
         if (modalIndex < 0) { modalList = [art]; modalIndex = 0 }
