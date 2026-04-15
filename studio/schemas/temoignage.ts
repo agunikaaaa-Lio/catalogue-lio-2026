@@ -68,13 +68,6 @@ export const temoignageType = defineType({
       initialValue: 10,
     }),
 
-    defineField({
-      name: 'heroVisible',
-      title: '⭐ Afficher la photo dans le hero',
-      description: 'Cocher pour que ce portrait apparaisse dans les petits cercles du hero',
-      type: 'boolean',
-      initialValue: true,
-    }),
   ],
 
   orderings: [

@@ -114,6 +114,16 @@ export default defineConfig({
                   .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
             S.divider(),
+            // ── Collectionneurs (cercles hero) ───────────────────────
+            S.listItem()
+              .title('Collectionneurs — cercles hero')
+              .icon(() => '🖼️')
+              .child(
+                S.documentList()
+                  .title('Collectionneurs')
+                  .filter('_type == "collectionneur"')
+                  .defaultOrdering([{field: 'nom', direction: 'asc'}])
+              ),
             // ── Témoignages ──────────────────────────────────────────
             S.listItem()
               .title('Témoignages clients')
