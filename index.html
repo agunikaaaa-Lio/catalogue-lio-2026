@@ -478,11 +478,14 @@
       function initHero() {
         let pool = []
 
-        // 1. Priorité : heroRefs (refs brutes → URL construite sans GROQ dereferencing)
-        //    On évite asset->url qui revient null pour les nouveaux uploads
-        const heroRefs = (artisteData?.heroRefs || []).filter(Boolean)
-        if (heroRefs.length) {
-          pool = heroRefs
+        // 1. Priorité : heroImages uploadées dans le studio
+        //    On récupère le tableau brut et on extrait les refs en JS
+        const heroRaw = artisteData?.heroRaw
+        if (Array.isArray(heroRaw) && heroRaw.length) {
+          const refs = heroRaw
+            .map(item => item?.asset?._ref)
+            .filter(Boolean)
+          pool = refs
             .map(ref => refToUrl(ref, 2000, 1400))
             .filter(Boolean)
             .map(url => ({ photoUrl: url }))
@@ -702,7 +705,7 @@
           bio, telephone, instagram,
           "photoUrl": photo.asset->url,
           "photoUrls": photos[]{"url": asset->url}.url,
-          "heroRefs": heroImages[].asset._ref
+          "heroRaw": heroImages
         }`
         try {
           const [data, artiste] = await Promise.all([
