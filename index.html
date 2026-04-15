@@ -478,10 +478,20 @@
       function initHero() {
         let pool = []
 
+        // Debug temporaire — ouvrir F12 → Console pour voir ce que Sanity retourne
+        console.log('[hero] artisteData:', JSON.stringify({
+          heroPool:    artisteData?.heroPool,
+          heroPoolLen: artisteData?.heroPool?.length,
+        }, null, 2))
+
         // 1. Priorité : sélecteur hero configuré dans le studio (Artiste → Hero)
         if (artisteData?.heroPool?.length) {
           pool = artisteData.heroPool
-            .map(a => a.url || refToUrl(a.ref, 2000, 1400))
+            .map(a => {
+              const url = a.url || refToUrl(a.ref, 2000, 1400)
+              console.log('[hero] image item:', a, '→ url:', url)
+              return url
+            })
             .filter(Boolean)
             .map(url => ({ photoUrl: url }))
         }
@@ -495,6 +505,7 @@
           pool = allArtworks.filter(a => a.photoUrl)
         if (!pool.length) return
 
+        console.log('[hero] pool final:', pool.length, 'images')
         const art  = pool[Math.floor(Math.random() * pool.length)]
         const base = art.photoUrl
         document.getElementById('hero-img').src =
@@ -705,10 +716,9 @@
           bio, telephone, instagram,
           "photoUrl": photo.asset->url,
           "photoUrls": photos[]{"url": asset->url}.url,
-          "heroPool": heroImages[]{
-            "url": asset->url,
-            "ref": asset._ref,
-            "alt": alt
+          "heroPool": heroImages[defined(asset._ref)]{
+            "url":  asset->url,
+            "ref":  asset._ref
           }
         }`
         try {
