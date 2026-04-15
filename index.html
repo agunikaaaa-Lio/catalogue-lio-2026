@@ -179,11 +179,7 @@
             <div class="flex flex-col gap-1">
               <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-2">Collections</p>
               <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Toutes les œuvres</button>
-              <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Féminin</button>
-              <button onclick="setFilter('Villes & Urbain');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Villes & Urbain</button>
-              <button onclick="setFilter('Golf & Sport');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Golf & Sport</button>
-              <button onclick="setFilter('Icônes');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Icônes</button>
-              <button onclick="setFilter('Nature & Floral');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Nature & Floral</button>
+              <div id="sidebar-collections" class="flex flex-col"></div>
             </div>
             <div class="flex flex-col gap-1 border-t border-gallery-gray pt-5">
               <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-2">Techniques</p>
@@ -265,28 +261,18 @@
         <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col gap-3">
 
             <!-- Ligne 1 : Collections -->
-            <div class="flex overflow-x-auto no-scrollbar gap-1 pb-1">
+            <div id="filter-collections-row" class="flex overflow-x-auto no-scrollbar gap-1 pb-1">
                 <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Collection</span>
-                <button onclick="setFilter('all')" class="filter-tab active px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap border border-gallery-gray">Tout</button>
-                <button onclick="setFilter('Féminin')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Féminin</button>
-                <button onclick="setFilter('Villes & Urbain')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Villes & Urbain</button>
-                <button onclick="setFilter('Golf & Sport')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Golf & Sport</button>
-                <button onclick="setFilter('Icônes')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Icônes</button>
-                <button onclick="setFilter('Nature & Floral')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Nature & Floral</button>
+                <button onclick="setFilter('all')" data-filter="all" class="filter-tab active px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap border border-gallery-gray">Tout</button>
             </div>
 
             <!-- Ligne 2 : Styles + Couleurs + Tri -->
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
 
                 <!-- Styles -->
-                <div class="flex overflow-x-auto no-scrollbar gap-1">
+                <div id="filter-styles-row" class="flex overflow-x-auto no-scrollbar gap-1">
                     <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Technique</span>
-                    <button onclick="setStyle('all')" class="style-tab active-style px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-dark whitespace-nowrap bg-gallery-gray">Toutes</button>
-                    <button onclick="setStyle('Dripping')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Dripping</button>
-                    <button onclick="setStyle('Peinture au couteau')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Couteau</button>
-                    <button onclick="setStyle('Street Art / Graffiti')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Graffiti</button>
-                    <button onclick="setStyle('Pop Art')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Pop Art</button>
-                    <button onclick="setStyle('Figuratif')" class="style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Figuratif</button>
+                    <button onclick="setStyle('all')" data-style="all" class="style-tab active-style px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-dark whitespace-nowrap bg-gallery-gray">Toutes</button>
                 </div>
 
                 <!-- Couleurs + Tri -->
@@ -437,11 +423,7 @@
             <div class="flex gap-16">
                 <div class="flex flex-col gap-3 font-sans text-sm">
                     <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Collections</h4>
-                    <button onclick="setFilter('Féminin')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
-                    <button onclick="setFilter('Villes & Urbain')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Villes & Urbain</button>
-                    <button onclick="setFilter('Golf & Sport')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
-                    <button onclick="setFilter('Icônes')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Icônes</button>
-                    <button onclick="setFilter('Nature & Floral')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Nature & Floral</button>
+                    <div id="footer-collections" class="flex flex-col gap-3"></div>
                 </div>
                 <div class="flex flex-col gap-3 font-sans text-sm">
                     <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Contact</h4>
@@ -471,6 +453,92 @@
       let activeColor  = null
       let activeSearch = ''
       let activeSort   = 'titre'
+
+      // Ordre préféré des collections et styles (les nouveaux s'ajoutent après)
+      const PREF_COLLECTIONS = ['Féminin', 'Villes & Urbain', 'Golf & Sport', 'Icônes', 'Nature & Floral']
+      const PREF_STYLES      = ['Dripping', 'Peinture au couteau', 'Street Art / Graffiti', 'Pop Art', 'Figuratif']
+      const STYLE_LABELS     = { 'Peinture au couteau': 'Couteau', 'Street Art / Graffiti': 'Graffiti' }
+
+      function buildFilters() {
+        // Extraire les valeurs uniques depuis les œuvres
+        const colSet   = new Set()
+        const styleSet = new Set()
+        for (const art of allArtworks) {
+          ;(art.collection || []).forEach(c => colSet.add(c))
+          ;(art.style      || []).forEach(s => styleSet.add(s))
+        }
+
+        // Tri : ordre préféré d'abord, puis alphabétique pour les nouvelles
+        const ordered = (set, pref) => [
+          ...pref.filter(v => set.has(v)),
+          ...[...set].filter(v => !pref.includes(v)).sort(),
+        ]
+        const collections = ordered(colSet, PREF_COLLECTIONS)
+        const styles      = ordered(styleSet, PREF_STYLES)
+
+        // Stocker pour renderArtworks
+        window._dynamicCollections = collections
+
+        // ── Barre de filtres : collections ──────────────────────────────
+        const colRow = document.getElementById('filter-collections-row')
+        if (colRow) {
+          const toutBtn = colRow.querySelector('[data-filter="all"]')
+          colRow.innerHTML = ''
+          colRow.insertAdjacentHTML('afterbegin',
+            '<span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Collection</span>')
+          colRow.appendChild(toutBtn)
+          collections.forEach(col => {
+            const b = document.createElement('button')
+            b.setAttribute('onclick', `setFilter('${col}')`)
+            b.className = 'filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray'
+            b.textContent = col
+            colRow.appendChild(b)
+          })
+        }
+
+        // ── Barre de filtres : styles ────────────────────────────────────
+        const styleRow = document.getElementById('filter-styles-row')
+        if (styleRow) {
+          const toutesBtn = styleRow.querySelector('[data-style="all"]')
+          styleRow.innerHTML = ''
+          styleRow.insertAdjacentHTML('afterbegin',
+            '<span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Technique</span>')
+          styleRow.appendChild(toutesBtn)
+          styles.forEach(s => {
+            const b = document.createElement('button')
+            b.setAttribute('onclick', `setStyle('${s}')`)
+            b.className = 'style-tab px-3 py-1 text-[10px] uppercase tracking-[.12em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray'
+            b.textContent = STYLE_LABELS[s] || s
+            styleRow.appendChild(b)
+          })
+        }
+
+        // ── Menu latéral ─────────────────────────────────────────────────
+        const sidebarCols = document.getElementById('sidebar-collections')
+        if (sidebarCols) {
+          sidebarCols.innerHTML = ''
+          collections.forEach(col => {
+            const b = document.createElement('button')
+            b.setAttribute('onclick', `setFilter('${col}');toggleMenu()`)
+            b.className = 'text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5'
+            b.textContent = col
+            sidebarCols.appendChild(b)
+          })
+        }
+
+        // ── Footer ───────────────────────────────────────────────────────
+        const footerCols = document.getElementById('footer-collections')
+        if (footerCols) {
+          footerCols.innerHTML = ''
+          collections.forEach(col => {
+            const b = document.createElement('button')
+            b.setAttribute('onclick', `setFilter('${col}')`)
+            b.className = 'text-left text-gallery-dark hover:text-gallery-gold transition-colors'
+            b.textContent = col
+            footerCols.appendChild(b)
+          })
+        }
+      }
 
       // ── Hero (tirage aléatoire au chargement, pas de rotation) ─────────
       let artisteData = null
@@ -729,6 +797,7 @@
           document.getElementById('counter').textContent = `${allArtworks.length} œuvres`
           document.getElementById('counter').classList.remove('hidden')
 
+          buildFilters()
           initHero()
           renderArtworks(allArtworks, true)
           initBioPhotos()
@@ -932,7 +1001,7 @@
 
         // Mode sections (vue "Tout" sans filtre actif)
         if (grouped) {
-          const COLLECTIONS = ['Féminin', 'Villes & Urbain', 'Golf & Sport', 'Icônes', 'Nature & Floral']
+          const COLLECTIONS = window._dynamicCollections || ['Féminin', 'Villes & Urbain', 'Golf & Sport', 'Icônes', 'Nature & Floral']
           // Groupe par première collection
           const sections = {}
           const other = []

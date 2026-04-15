@@ -107,10 +107,10 @@ export const artworkType = defineType({
     defineField({
       name: 'collection',
       title: 'Collection',
+      description: 'Tape le nom de la collection puis appuie sur Entrée. Tu peux créer de nouvelles collections librement.',
       type: 'array',
       of: [{type: 'string'}],
       options: {
-        list: COLLECTIONS.map((c) => ({title: c, value: c})),
         layout: 'tags',
       },
     }),
@@ -118,10 +118,10 @@ export const artworkType = defineType({
     defineField({
       name: 'style',
       title: 'Style pictural',
+      description: 'Tape le style puis appuie sur Entrée. Tu peux créer de nouveaux styles librement.',
       type: 'array',
       of: [{type: 'string'}],
       options: {
-        list: STYLES.map((s) => ({title: s, value: s})),
         layout: 'tags',
       },
     }),
@@ -225,7 +225,8 @@ export const artworkType = defineType({
 
     defineField({
       name: 'featured',
-      title: 'Coup de cœur (mettre en avant)',
+      title: '⭐ Afficher dans le Hero',
+      description: 'Cocher pour que cette œuvre apparaisse en grand format en haut du site. Privilégiez les formats paysage (pas 50P).',
       type: 'boolean',
       initialValue: false,
     }),
