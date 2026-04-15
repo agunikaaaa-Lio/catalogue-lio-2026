@@ -140,30 +140,37 @@
     </header>
 
     <!-- ═══ MENU OVERLAY ════════════════════════════════════════════ -->
-    <div id="menu-overlay" class="fixed inset-0 z-[60] bg-white translate-x-[-100%] transition-transform duration-500">
-        <button onclick="toggleMenu()" class="absolute top-8 right-8 text-gallery-dark hover:text-gallery-muted transition-colors">
-            <i class="ph ph-x text-2xl"></i>
-        </button>
-        <div class="flex flex-col justify-center h-full px-16 gap-6">
-            <img src="/logo.png" alt="Lio Settini" class="h-12 w-auto mb-4 self-start object-contain" />
-            <div class="flex flex-col gap-1 mb-2">
-              <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-1">Collections</p>
-              <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Toutes les œuvres</button>
-              <button onclick="setFilter('Golf & Sport');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
-              <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
-              <button onclick="setFilter('Villes & Urbain');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Villes & Urbain</button>
-              <button onclick="setFilter('Icônes');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Icônes</button>
-              <button onclick="setFilter('Nature & Floral');toggleMenu()" class="text-left font-serif text-3xl text-gallery-dark hover:text-gallery-gold transition-colors">Nature & Floral</button>
+    <!-- Backdrop cliquable pour fermer -->
+    <div id="menu-backdrop" class="fixed inset-0 z-[59] bg-black/40 opacity-0 pointer-events-none transition-opacity duration-500" onclick="toggleMenu()"></div>
+    <!-- Panneau sidebar -->
+    <div id="menu-overlay" class="fixed top-0 left-0 h-full w-full max-w-sm z-[60] bg-white -translate-x-full transition-transform duration-500 overflow-y-auto">
+        <div class="flex items-center justify-between px-10 py-8 border-b border-gallery-gray">
+            <img src="/logo.png" alt="Lio Settini" class="h-10 w-auto object-contain" />
+            <button onclick="toggleMenu()" class="text-gallery-dark hover:text-gallery-muted transition-colors">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+        </div>
+        <div class="flex flex-col px-10 py-8 gap-6">
+            <div class="flex flex-col gap-1">
+              <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-2">Collections</p>
+              <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Toutes les œuvres</button>
+              <button onclick="setFilter('Golf & Sport');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Golf & Sport</button>
+              <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Féminin</button>
+              <button onclick="setFilter('Villes & Urbain');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Villes & Urbain</button>
+              <button onclick="setFilter('Icônes');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Icônes</button>
+              <button onclick="setFilter('Nature & Floral');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Nature & Floral</button>
             </div>
-            <div class="flex flex-col gap-1 border-t border-gallery-gray pt-4">
-              <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-1">Techniques</p>
-              <button onclick="setStyle('Dripping');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Dripping</button>
-              <button onclick="setStyle('Peinture au couteau');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Peinture au couteau</button>
-              <button onclick="setStyle('Street Art / Graffiti');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Street Art / Graffiti</button>
-              <button onclick="setStyle('Pop Art');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Pop Art</button>
-              <button onclick="setStyle('Figuratif');toggleMenu()" class="text-left font-serif text-xl text-gallery-muted hover:text-gallery-gold transition-colors">Figuratif</button>
+            <div class="flex flex-col gap-1 border-t border-gallery-gray pt-5">
+              <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-2">Techniques</p>
+              <button onclick="setStyle('Dripping');toggleMenu()" class="text-left font-serif text-lg text-gallery-muted hover:text-gallery-gold transition-colors py-0.5">Dripping</button>
+              <button onclick="setStyle('Peinture au couteau');toggleMenu()" class="text-left font-serif text-lg text-gallery-muted hover:text-gallery-gold transition-colors py-0.5">Peinture au couteau</button>
+              <button onclick="setStyle('Street Art / Graffiti');toggleMenu()" class="text-left font-serif text-lg text-gallery-muted hover:text-gallery-gold transition-colors py-0.5">Street Art / Graffiti</button>
+              <button onclick="setStyle('Pop Art');toggleMenu()" class="text-left font-serif text-lg text-gallery-muted hover:text-gallery-gold transition-colors py-0.5">Pop Art</button>
+              <button onclick="setStyle('Figuratif');toggleMenu()" class="text-left font-serif text-lg text-gallery-muted hover:text-gallery-gold transition-colors py-0.5">Figuratif</button>
             </div>
-            <a href="mailto:iwant@liosettini.com" class="mt-4 font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
+            <div class="border-t border-gallery-gray pt-5">
+              <a href="mailto:iwant@liosettini.com" class="font-sans text-sm uppercase tracking-widest text-gallery-muted hover:text-gallery-dark transition-colors">Contact</a>
+            </div>
         </div>
     </div>
 
@@ -1040,7 +1047,12 @@
       let menuOpen = false
       function toggleMenu() {
         menuOpen = !menuOpen
-        document.getElementById('menu-overlay').style.transform = menuOpen ? 'translateX(0)' : 'translateX(-100%)'
+        const overlay  = document.getElementById('menu-overlay')
+        const backdrop = document.getElementById('menu-backdrop')
+        overlay.style.transform          = menuOpen ? 'translateX(0)' : 'translateX(-100%)'
+        backdrop.style.opacity           = menuOpen ? '1' : '0'
+        backdrop.style.pointerEvents     = menuOpen ? 'auto' : 'none'
+        document.body.style.overflow     = menuOpen ? 'hidden' : ''
       }
 
       function toggleSearch() {
