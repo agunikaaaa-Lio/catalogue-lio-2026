@@ -382,7 +382,13 @@
                 </div>
                 <span id="temoignages-count" class="font-sans text-[10px] uppercase tracking-[.2em] text-gallery-muted hidden md:block"></span>
             </div>
-            <div id="temoignages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <!-- Desktop : grille 3 colonnes -->
+            <div id="temoignages-grid" class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <!-- Mobile : carousel -->
+            <div class="md:hidden relative">
+              <div id="temoignages-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4"></div>
+              <div id="temoignages-dots" class="flex justify-center gap-2 mt-5"></div>
+            </div>
         </div>
     </section>
 
@@ -487,27 +493,25 @@
           count.textContent = `${items.length} avis`
           count.classList.remove('hidden')
 
-          grid.innerHTML = items.map(t => {
+          const cardHTML = (t, mobileClass = '') => {
             const imgTop = t.photoTableauUrl
-              ? `<div class="relative overflow-hidden aspect-[4/3] bg-gallery-gray mb-6">
+              ? `<div class="relative overflow-hidden aspect-[4/3] bg-gallery-gray">
                    <img src="${t.photoTableauUrl}?w=800&auto=format&fit=crop"
                         alt="${t.photoTableauAlt || t.nom + ' avec son tableau'}"
                         class="w-full h-full object-cover" />
                    ${t.oeuvre ? `<span class="absolute bottom-3 left-3 font-sans text-[9px] uppercase tracking-[.18em] bg-white/90 px-3 py-1.5 text-gallery-dark">${t.oeuvre}</span>` : ''}
                  </div>`
               : ''
-
             const avatar = t.photoUrl
               ? `<img src="${t.photoUrl}?w=80&h=80&auto=format&fit=crop&crop=face"
-                      alt="${t.nom}" class="w-10 h-10 rounded-full object-cover border border-gallery-gray" />`
-              : `<div class="w-10 h-10 rounded-full bg-gallery-gray flex items-center justify-center text-gallery-muted font-serif text-lg">${t.nom[0]}</div>`
-
+                      alt="${t.nom}" class="w-10 h-10 rounded-full object-cover border border-gallery-gray shrink-0" />`
+              : `<div class="w-10 h-10 rounded-full bg-gallery-gray flex items-center justify-center text-gallery-muted font-serif text-lg shrink-0">${t.nom[0]}</div>`
             return `
-            <div class="flex flex-col border border-gallery-gray hover:shadow-art transition-shadow duration-500">
+            <div class="flex flex-col border border-gallery-gray hover:shadow-art transition-shadow duration-500 ${mobileClass}">
               ${imgTop}
-              <div class="flex flex-col gap-4 p-6">
-                <p class="font-serif text-lg text-gallery-dark leading-relaxed italic">"${t.avis}"</p>
-                <div class="flex items-center gap-3 border-t border-gallery-gray pt-4 mt-auto">
+              <div class="flex flex-col gap-4 p-6 flex-1">
+                <p class="font-serif text-lg text-gallery-dark leading-relaxed italic flex-1">"${t.avis}"</p>
+                <div class="flex items-center gap-3 border-t border-gallery-gray pt-4">
                   ${avatar}
                   <div>
                     <p class="font-sans text-sm font-medium text-gallery-dark">${t.nom}</p>
@@ -516,7 +520,39 @@
                 </div>
               </div>
             </div>`
-          }).join('')
+          }
+
+          // Desktop grille
+          const grid = document.getElementById('temoignages-grid')
+          grid.innerHTML = items.map(t => cardHTML(t)).join('')
+          grid.classList.remove('hidden')
+
+          // Mobile carousel
+          const carousel = document.getElementById('temoignages-carousel')
+          carousel.innerHTML = items.map(t =>
+            `<div class="snap-start shrink-0 w-[82vw]">${cardHTML(t)}</div>`
+          ).join('')
+
+          // Dots mobile
+          const dots = document.getElementById('temoignages-dots')
+          if (items.length > 1) {
+            let activeDot = 0
+            dots.innerHTML = items.map((_, i) =>
+              `<button class="temo-dot w-1.5 h-1.5 rounded-full transition-all ${i === 0 ? 'bg-gallery-dark w-4' : 'bg-gallery-gray'}" data-i="${i}"></button>`
+            ).join('')
+            carousel.addEventListener('scroll', () => {
+              const idx = Math.round(carousel.scrollLeft / (carousel.offsetWidth * 0.82))
+              if (idx !== activeDot) {
+                dots.querySelectorAll('.temo-dot').forEach((d, i) => {
+                  d.classList.toggle('bg-gallery-dark', i === idx)
+                  d.classList.toggle('w-4', i === idx)
+                  d.classList.toggle('bg-gallery-gray', i !== idx)
+                  d.classList.toggle('w-1.5', i !== idx)
+                })
+                activeDot = idx
+              }
+            })
+          }
 
           section.classList.remove('hidden')
         } catch(e) { /* silencieux si pas encore de témoignages */ }
