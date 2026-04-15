@@ -517,10 +517,19 @@
             // Nombre affiché — priorité : champ Sanity artiste → fallback 174
             const DISPLAY_COUNT = cfg?.nbCollectionneurs || 174
 
-            // Photos réelles disponibles : photoUrl OU fallback via photoRef
-            const withPhoto = (collectionneurs || [])
-              .map(c => ({ ...c, _url: c.photoUrl || refToUrl(c.photoRef, 200, 200) }))
-              .filter(c => c._url)
+            // Pool de photos : collectionneurs + témoignages fusionnés
+            // → les photos des témoignages alimentent aussi les cercles hero
+            // → plus besoin de saisir les photos deux fois
+            const withPhoto = [
+              ...(collectionneurs || []).map(c => ({
+                nom:  c.nom,
+                _url: c.photoUrl || refToUrl(c.photoRef, 200, 200),
+              })),
+              ...(items || []).map(t => ({
+                nom:  t.nom,
+                _url: t.photoUrl || refToUrl(t.photoRef, 200, 200),
+              })),
+            ].filter(p => p._url)
 
             // Cascade : 6 cercles, du plus grand au plus petit
             // size = diamètre px | step = avance horizontale (crée le chevauchement)
