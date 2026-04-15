@@ -521,16 +521,14 @@
 
             avatars.innerHTML = positioned.map(cfg => {
               const c = withPhoto[cfg.index]
-
-              // Contenu du cercle : vraie photo ou cercle fantôme blanc
-              const inner = c
-                ? `<img src="${c.photoUrl}?w=120&h=120&auto=format&fit=crop&crop=face"
+              // Le cercle a toujours un fond fantôme ; la photo se superpose si dispo
+              // fm=jpg : force la conversion JPEG (résout les photos HEIC d'iPhone)
+              const imgLayer = (c && c.photoUrl)
+                ? `<img src="${c.photoUrl}?w=200&h=200&fm=jpg&fit=crop&crop=face"
                         alt="${c.nom}"
-                        style="width:100%;height:100%;object-fit:cover;" />`
-                : `<div style="
-                    width:100%;height:100%;
-                    background:linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));
-                  "></div>`
+                        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+                        onerror="this.remove()" />`
+                : ''
 
               return `<div style="
                 position: absolute;
@@ -544,7 +542,8 @@
                 opacity: ${cfg.opacity};
                 z-index: ${CIRCLES.length - cfg.index};
                 box-shadow: ${cfg.index === 0 ? '0 2px 12px rgba(0,0,0,0.4)' : 'none'};
-              ">${inner}</div>`
+                background: linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06));
+              ">${imgLayer}</div>`
             }).join('')
 
             text.innerHTML = `<span style="font-weight:600;color:#fff;">${DISPLAY_COUNT} collectionneurs</span><br>nous font déjà confiance`
@@ -565,16 +564,24 @@
           const cardHTML = (t, mobileClass = '') => {
             const imgTop = t.photoTableauUrl
               ? `<div class="relative overflow-hidden aspect-[4/3] bg-gallery-gray">
-                   <img src="${t.photoTableauUrl}?w=800&auto=format&fit=crop"
+                   <img src="${t.photoTableauUrl}?w=800&fm=jpg&fit=crop"
                         alt="${t.photoTableauAlt || t.nom + ' avec son tableau'}"
-                        class="w-full h-full object-cover" />
+                        class="w-full h-full object-cover"
+                        onerror="this.closest('.relative').remove()" />
                    ${t.oeuvre ? `<span class="absolute bottom-3 left-3 font-sans text-[9px] uppercase tracking-[.18em] bg-white/90 px-3 py-1.5 text-gallery-dark">${t.oeuvre}</span>` : ''}
                  </div>`
               : ''
+            // fm=jpg force la conversion JPEG (photos HEIC iPhone)
+            // onerror : si la photo échoue → affiche les initiales à la place
+            const initial = t.nom ? t.nom[0].toUpperCase() : '?'
             const avatar = t.photoUrl
-              ? `<img src="${t.photoUrl}?w=80&h=80&auto=format&fit=crop&crop=face"
-                      alt="${t.nom}" class="w-10 h-10 rounded-full object-cover border border-gallery-gray shrink-0" />`
-              : `<div class="w-10 h-10 rounded-full bg-gallery-gray flex items-center justify-center text-gallery-muted font-serif text-lg shrink-0">${t.nom[0]}</div>`
+              ? `<div class="w-10 h-10 rounded-full overflow-hidden border border-gallery-gray shrink-0 bg-gallery-gray flex items-center justify-center">
+                   <img src="${t.photoUrl}?w=200&h=200&fm=jpg&fit=crop&crop=face"
+                        alt="${t.nom}"
+                        class="w-full h-full object-cover"
+                        onerror="this.parentNode.innerHTML='<span class=\\'font-serif text-lg text-gallery-muted\\'>${initial}</span>'" />
+                 </div>`
+              : `<div class="w-10 h-10 rounded-full bg-gallery-gray flex items-center justify-center text-gallery-muted font-serif text-lg shrink-0">${initial}</div>`
             return `
             <div class="flex flex-col border border-gallery-gray hover:shadow-art transition-shadow duration-500 ${mobileClass}">
               ${imgTop}
