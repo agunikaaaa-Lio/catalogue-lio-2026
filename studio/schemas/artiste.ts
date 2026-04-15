@@ -61,6 +61,18 @@ export const artisteType = defineType({
     }),
 
     defineField({
+      name: 'heroArtworks',
+      title: '🖼️ Photos du Hero — Sélecteur',
+      description: 'Choisis les œuvres qui apparaissent en fond du hero (une est tirée au sort à chaque chargement). Si vide, les œuvres "Featured" sont utilisées.',
+      type: 'array',
+      of: [{
+        type: 'reference',
+        to: [{ type: 'artwork' }],
+        options: { disableNew: true },
+      }],
+    }),
+
+    defineField({
       name: 'nbCollectionneurs',
       title: '🔢 Nombre de collectionneurs satisfaits (affiché dans le hero)',
       description: 'Le chiffre affiché sous les petits cercles — ex: 174. Mets à jour ce nombre quand tu vends de nouvelles œuvres.',

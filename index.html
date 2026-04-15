@@ -25,6 +25,16 @@
         const data = await res.json()
         return data.result
       }
+
+      // Construit une URL CDN Sanity depuis une référence brute asset
+      // "image-{hash}-{w}x{h}-{ext}" → URL CDN complète avec paramètres
+      function refToUrl(ref, w = 200, h = 200) {
+        if (!ref || !ref.startsWith('image-')) return null
+        const body     = ref.slice(6)
+        const lastDash = body.lastIndexOf('-')
+        const filename = body.slice(0, lastDash) + '.' + body.slice(lastDash + 1)
+        return `https://cdn.sanity.io/images/${SANITY_PROJECT_ID}/${SANITY_DATASET}/${filename}?w=${w}&h=${h}&fm=jpg&fit=crop`
+      }
     </script>
 
     <script>
@@ -466,30 +476,35 @@
       let artisteData = null
 
       function initHero() {
-        // Priorité : œuvres marquées "featured", format != 50P (portrait étroit), avec photo
-        let pool = allArtworks.filter(a => a.featured && a.photoUrl && a.format !== '50P')
-        if (!pool.length) pool = allArtworks.filter(a => a.photoUrl && a.format !== '50P')
-        if (!pool.length) pool = allArtworks.filter(a => a.photoUrl)
+        let pool = []
+
+        // 1. Priorité : sélecteur hero configuré dans le studio (Artiste → Hero)
+        if (artisteData?.heroPool?.length) {
+          pool = artisteData.heroPool
+            .map(a => a.url || refToUrl(a.ref, 2000, 1400))
+            .filter(Boolean)
+            .map(url => ({ photoUrl: url }))
+        }
+
+        // 2. Fallback : œuvres marquées "featured" (ancien comportement)
+        if (!pool.length)
+          pool = allArtworks.filter(a => a.featured && a.photoUrl && a.format !== '50P')
+        if (!pool.length)
+          pool = allArtworks.filter(a => a.photoUrl && a.format !== '50P')
+        if (!pool.length)
+          pool = allArtworks.filter(a => a.photoUrl)
         if (!pool.length) return
 
-        const art = pool[Math.floor(Math.random() * pool.length)]
-        document.getElementById('hero-img').src = `${art.photoUrl}?w=2000&auto=format&fit=crop`
-        document.getElementById('hero-dots').innerHTML = '' // pas de dots
+        const art  = pool[Math.floor(Math.random() * pool.length)]
+        const base = art.photoUrl
+        document.getElementById('hero-img').src =
+          base.includes('?') ? base : `${base}?w=2000&fm=jpg&fit=crop`
+        document.getElementById('hero-dots').innerHTML = ''
       }
 
       // ── Témoignages ───────────────────────────────────────────────────
       async function loadTemoignages() {
         try {
-          // Construit une URL CDN depuis la référence brute Sanity
-          // Utilisée partout comme fallback si photo.asset->url = null
-          function refToUrl(ref, w = 200, h = 200) {
-            if (!ref || !ref.startsWith('image-')) return null
-            const body     = ref.slice(6)
-            const lastDash = body.lastIndexOf('-')
-            const filename = body.slice(0, lastDash) + '.' + body.slice(lastDash + 1)
-            return `https://cdn.sanity.io/images/${SANITY_PROJECT_ID}/${SANITY_DATASET}/${filename}?w=${w}&h=${h}&fm=jpg&fit=crop&crop=face`
-          }
-
           // Trois sources en parallèle
           const [collectionneurs, items, cfg] = await Promise.all([
             sanityFetch(`*[_type == "collectionneur" && !(_id in path("drafts.**"))] | order(nom asc) {
@@ -689,7 +704,12 @@
         const artisteQuery = `*[_type == "artiste"][0] {
           bio, telephone, instagram,
           "photoUrl": photo.asset->url,
-          "photoUrls": photos[]{"url": asset->url}.url
+          "photoUrls": photos[]{"url": asset->url}.url,
+          "heroPool": heroArtworks[]->{
+            "url": photo.asset->url,
+            "ref": photo.asset._ref,
+            titre
+          }
         }`
         try {
           const [data, artiste] = await Promise.all([
