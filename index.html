@@ -117,7 +117,7 @@
           to   { transform: translateX(-50%); }
         }
         .temo-track {
-          animation: temo-scroll 48s linear infinite;
+          animation: temo-scroll 90s linear infinite;
           will-change: transform;
         }
         .temo-track:hover { animation-play-state: paused; }
@@ -570,31 +570,33 @@
 
           count.textContent = `${items.length} avis`
 
-          // Carte compacte premium
+          // Carte premium : image carrée de l'œuvre à gauche + citation à droite
           const cardHTML = (t) => {
-            const initial = (t.nom || '?')[0].toUpperCase()
-            const avatar = t.photoUrl
-              ? `<div class="w-9 h-9 rounded-full overflow-hidden border border-gallery-gray shrink-0" style="background:#f0f0f0">
-                   <img src="${t.photoUrl}?w=100&h=100&fm=jpg&fit=crop&crop=face"
-                        alt="${t.nom}" style="width:100%;height:100%;object-fit:cover;"
-                        onerror="this.parentNode.innerHTML='<span style=\\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:serif;font-size:1rem;color:#999;\\'>${initial}</span>'" />`
-              + `</div>`
-              : `<div class="w-9 h-9 rounded-full bg-gallery-gray flex items-center justify-center font-serif text-gallery-muted shrink-0">${initial}</div>`
             const meta = [t.ville, t.oeuvre].filter(Boolean).join(' · ')
+
+            // Photo de l'œuvre chez le collectionneur (carré)
+            const imageCol = t.photoTableauUrl
+              ? `<div style="width:130px;min-width:130px;overflow:hidden;background:#f0f0f0;">
+                   <img src="${t.photoTableauUrl}?w=300&h=300&fm=jpg&fit=crop"
+                        alt="${t.photoTableauAlt || t.oeuvre || ''}"
+                        style="width:100%;height:100%;object-fit:cover;display:block;"
+                        onerror="this.parentNode.style.display='none'" />
+                 </div>`
+              : ''
+
             return `
-            <div class="shrink-0 w-[300px] border border-gallery-gray p-5 flex flex-col gap-4 bg-white"
-                 style="cursor:default">
-              <!-- Citation -->
-              <p class="font-serif text-sm text-gallery-dark leading-relaxed italic"
-                 style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">
-                &ldquo;${t.avis}&rdquo;
-              </p>
-              <!-- Pied de carte -->
-              <div class="flex items-center gap-3 pt-3 border-t border-gallery-gray mt-auto">
-                ${avatar}
-                <div class="min-w-0">
-                  <p class="font-sans text-xs font-medium text-gallery-dark truncate">${t.nom}</p>
-                  ${meta ? `<p class="font-sans text-[10px] uppercase tracking-[.08em] text-gallery-muted truncate">${meta}</p>` : ''}
+            <div class="shrink-0 border border-gallery-gray flex bg-white overflow-hidden"
+                 style="width:${t.photoTableauUrl ? '400px' : '300px'};cursor:default;">
+              ${imageCol}
+              <!-- Texte -->
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px;flex:1;min-width:0;">
+                <p class="font-serif text-sm text-gallery-dark leading-relaxed italic"
+                   style="display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin:0;">
+                  &ldquo;${t.avis}&rdquo;
+                </p>
+                <div style="margin-top:auto;padding-top:12px;border-top:1px solid #e8e8e8;">
+                  <p class="font-sans text-xs font-medium text-gallery-dark" style="margin:0 0 2px;">${t.nom}</p>
+                  ${meta ? `<p class="font-sans text-gallery-muted" style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin:0;">${meta}</p>` : ''}
                 </div>
               </div>
             </div>`
