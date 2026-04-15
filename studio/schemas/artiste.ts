@@ -59,5 +59,14 @@ export const artisteType = defineType({
       title: 'Lien Instagram',
       type: 'url',
     }),
+
+    defineField({
+      name: 'nbCollectionneurs',
+      title: '🔢 Nombre de collectionneurs satisfaits (affiché dans le hero)',
+      description: 'Le chiffre affiché sous les petits cercles — ex: 174. Mets à jour ce nombre quand tu vends de nouvelles œuvres.',
+      type: 'number',
+      initialValue: 174,
+      validation: Rule => Rule.min(0).integer(),
+    }),
   ],
 })
