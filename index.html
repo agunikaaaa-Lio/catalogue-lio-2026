@@ -179,9 +179,9 @@
             <div class="flex flex-col gap-1">
               <p class="font-sans text-[9px] uppercase tracking-[.25em] text-gallery-muted mb-2">Collections</p>
               <button onclick="setFilter('all');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Toutes les œuvres</button>
-              <button onclick="setFilter('Golf & Sport');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Golf & Sport</button>
               <button onclick="setFilter('Féminin');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Féminin</button>
               <button onclick="setFilter('Villes & Urbain');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Villes & Urbain</button>
+              <button onclick="setFilter('Golf & Sport');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Golf & Sport</button>
               <button onclick="setFilter('Icônes');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Icônes</button>
               <button onclick="setFilter('Nature & Floral');toggleMenu()" class="text-left font-serif text-2xl text-gallery-dark hover:text-gallery-gold transition-colors py-0.5">Nature & Floral</button>
             </div>
@@ -268,9 +268,9 @@
             <div class="flex overflow-x-auto no-scrollbar gap-1 pb-1">
                 <span class="text-[9px] uppercase tracking-[.18em] text-gallery-muted self-center mr-3 shrink-0 hidden lg:block">Collection</span>
                 <button onclick="setFilter('all')" class="filter-tab active px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-dark whitespace-nowrap border border-gallery-gray">Tout</button>
-                <button onclick="setFilter('Golf & Sport')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Golf & Sport</button>
                 <button onclick="setFilter('Féminin')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Féminin</button>
                 <button onclick="setFilter('Villes & Urbain')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Villes & Urbain</button>
+                <button onclick="setFilter('Golf & Sport')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Golf & Sport</button>
                 <button onclick="setFilter('Icônes')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Icônes</button>
                 <button onclick="setFilter('Nature & Floral')" class="filter-tab px-3 py-1.5 text-[10px] uppercase tracking-[.15em] font-medium text-gallery-muted whitespace-nowrap border border-gallery-gray">Nature & Floral</button>
             </div>
@@ -437,9 +437,9 @@
             <div class="flex gap-16">
                 <div class="flex flex-col gap-3 font-sans text-sm">
                     <h4 class="text-[10px] uppercase tracking-[.2em] font-semibold text-gallery-muted mb-1">Collections</h4>
-                    <button onclick="setFilter('Golf & Sport')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
                     <button onclick="setFilter('Féminin')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Féminin</button>
                     <button onclick="setFilter('Villes & Urbain')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Villes & Urbain</button>
+                    <button onclick="setFilter('Golf & Sport')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Golf & Sport</button>
                     <button onclick="setFilter('Icônes')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Icônes</button>
                     <button onclick="setFilter('Nature & Floral')" class="text-left text-gallery-dark hover:text-gallery-gold transition-colors">Nature & Floral</button>
                 </div>
@@ -932,7 +932,7 @@
 
         // Mode sections (vue "Tout" sans filtre actif)
         if (grouped) {
-          const COLLECTIONS = ['Golf & Sport', 'Féminin', 'Villes & Urbain', 'Icônes', 'Nature & Floral']
+          const COLLECTIONS = ['Féminin', 'Villes & Urbain', 'Golf & Sport', 'Icônes', 'Nature & Floral']
           // Groupe par première collection
           const sections = {}
           const other = []
@@ -1031,7 +1031,7 @@
           t.classList.toggle('text-gallery-dark', match)
           t.classList.toggle('text-gallery-muted', !match)
         })
-        window.scrollTo(0, 0)
+        document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})
         applyFilters()
       }
 
@@ -1054,7 +1054,7 @@
           t.classList.toggle('text-gallery-dark', match)
           t.classList.toggle('text-gallery-muted', !match)
         })
-        window.scrollTo(0, 0)
+        document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})
         applyFilters()
       }
 
