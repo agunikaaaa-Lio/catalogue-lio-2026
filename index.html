@@ -110,6 +110,17 @@
 
         .skeleton { background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:4px; }
         @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+        /* ── Marquee témoignages ──────────────────────────────────── */
+        @keyframes temo-scroll {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+        .temo-track {
+          animation: temo-scroll 48s linear infinite;
+          will-change: transform;
+        }
+        .temo-track:hover { animation-play-state: paused; }
     </style>
 </head>
 <body class="font-sans antialiased">
@@ -220,24 +231,19 @@
     </section>
 
     <!-- ═══ TÉMOIGNAGES ════════════════════════════════════════════ -->
-    <section id="temoignages-section" class="hidden border-t border-gallery-gray py-20 lg:py-28">
-        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
-            <div class="flex items-end justify-between mb-14">
-                <div>
-                    <p class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold mb-3 flex items-center gap-2">
-                        <span class="w-5 h-[1px] bg-gallery-gold inline-block"></span>Ils ont fait confiance
-                    </p>
-                    <h2 class="font-serif text-4xl lg:text-5xl font-light text-gallery-dark">Collectionneurs</h2>
-                </div>
-                <span id="temoignages-count" class="font-sans text-[10px] uppercase tracking-[.2em] text-gallery-muted hidden md:block"></span>
-            </div>
-            <!-- Desktop : grille 3 colonnes -->
-            <div id="temoignages-grid" class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-            <!-- Mobile : carousel -->
-            <div class="md:hidden relative">
-              <div id="temoignages-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4"></div>
-              <div id="temoignages-dots" class="flex justify-center gap-2 mt-5"></div>
-            </div>
+    <section id="temoignages-section" class="hidden border-t border-gallery-gray py-12 lg:py-16 overflow-hidden">
+        <!-- En-tête compact -->
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex items-center gap-4 mb-8">
+            <span class="w-5 h-[1px] bg-gallery-gold shrink-0"></span>
+            <p class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold">Ils ont fait confiance</p>
+            <span id="temoignages-count" class="font-sans text-[10px] uppercase tracking-[.2em] text-gallery-muted ml-auto"></span>
+        </div>
+        <!-- Marquee -->
+        <div class="relative">
+            <!-- Fondu gauche / droite pour l'effet premium -->
+            <div class="absolute left-0 top-0 bottom-0 w-20 lg:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-20 lg:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+            <div id="temoignages-marquee" class="flex overflow-hidden"></div>
         </div>
     </section>
 
@@ -557,81 +563,48 @@
 
           if (!items || !items.length) return
 
-          // ── Section témoignages ────────────────────────────────────
-          const grid    = document.getElementById('temoignages-grid')
+          // ── Section témoignages — marquee infini ──────────────────
           const section = document.getElementById('temoignages-section')
           const count   = document.getElementById('temoignages-count')
+          const marquee = document.getElementById('temoignages-marquee')
 
           count.textContent = `${items.length} avis`
-          count.classList.remove('hidden')
 
-          const cardHTML = (t, mobileClass = '') => {
-            const imgTop = t.photoTableauUrl
-              ? `<div class="relative overflow-hidden aspect-[4/3] bg-gallery-gray">
-                   <img src="${t.photoTableauUrl}?w=800&fm=jpg&fit=crop"
-                        alt="${t.photoTableauAlt || t.nom + ' avec son tableau'}"
-                        class="w-full h-full object-cover"
-                        onerror="this.closest('.relative').remove()" />
-                   ${t.oeuvre ? `<span class="absolute bottom-3 left-3 font-sans text-[9px] uppercase tracking-[.18em] bg-white/90 px-3 py-1.5 text-gallery-dark">${t.oeuvre}</span>` : ''}
-                 </div>`
-              : ''
-            // fm=jpg force la conversion JPEG (photos HEIC iPhone)
-            // onerror : si la photo échoue → affiche les initiales à la place
-            const initial = t.nom ? t.nom[0].toUpperCase() : '?'
+          // Carte compacte premium
+          const cardHTML = (t) => {
+            const initial = (t.nom || '?')[0].toUpperCase()
             const avatar = t.photoUrl
-              ? `<div class="w-10 h-10 rounded-full overflow-hidden border border-gallery-gray shrink-0 bg-gallery-gray flex items-center justify-center">
-                   <img src="${t.photoUrl}?w=200&h=200&fm=jpg&fit=crop&crop=face"
-                        alt="${t.nom}"
-                        class="w-full h-full object-cover"
-                        onerror="this.parentNode.innerHTML='<span class=\\'font-serif text-lg text-gallery-muted\\'>${initial}</span>'" />
-                 </div>`
-              : `<div class="w-10 h-10 rounded-full bg-gallery-gray flex items-center justify-center text-gallery-muted font-serif text-lg shrink-0">${initial}</div>`
+              ? `<div class="w-9 h-9 rounded-full overflow-hidden border border-gallery-gray shrink-0" style="background:#f0f0f0">
+                   <img src="${t.photoUrl}?w=100&h=100&fm=jpg&fit=crop&crop=face"
+                        alt="${t.nom}" style="width:100%;height:100%;object-fit:cover;"
+                        onerror="this.parentNode.innerHTML='<span style=\\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:serif;font-size:1rem;color:#999;\\'>${initial}</span>'" />`
+              + `</div>`
+              : `<div class="w-9 h-9 rounded-full bg-gallery-gray flex items-center justify-center font-serif text-gallery-muted shrink-0">${initial}</div>`
+            const meta = [t.ville, t.oeuvre].filter(Boolean).join(' · ')
             return `
-            <div class="flex flex-col border border-gallery-gray hover:shadow-art transition-shadow duration-500 ${mobileClass}">
-              ${imgTop}
-              <div class="flex flex-col gap-4 p-6 flex-1">
-                <p class="font-serif text-lg text-gallery-dark leading-relaxed italic flex-1">"${t.avis}"</p>
-                <div class="flex items-center gap-3 border-t border-gallery-gray pt-4">
-                  ${avatar}
-                  <div>
-                    <p class="font-sans text-sm font-medium text-gallery-dark">${t.nom}</p>
-                    ${t.ville ? `<p class="font-sans text-[10px] uppercase tracking-[.1em] text-gallery-muted">${t.ville}</p>` : ''}
-                  </div>
+            <div class="shrink-0 w-[300px] border border-gallery-gray p-5 flex flex-col gap-4 bg-white"
+                 style="cursor:default">
+              <!-- Citation -->
+              <p class="font-serif text-sm text-gallery-dark leading-relaxed italic"
+                 style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">
+                &ldquo;${t.avis}&rdquo;
+              </p>
+              <!-- Pied de carte -->
+              <div class="flex items-center gap-3 pt-3 border-t border-gallery-gray mt-auto">
+                ${avatar}
+                <div class="min-w-0">
+                  <p class="font-sans text-xs font-medium text-gallery-dark truncate">${t.nom}</p>
+                  ${meta ? `<p class="font-sans text-[10px] uppercase tracking-[.08em] text-gallery-muted truncate">${meta}</p>` : ''}
                 </div>
               </div>
             </div>`
           }
 
-          // Desktop grille
-          grid.innerHTML = items.map(t => cardHTML(t)).join('')
-          grid.classList.remove('hidden')
-
-          // Mobile carousel
-          const carousel = document.getElementById('temoignages-carousel')
-          carousel.innerHTML = items.map(t =>
-            `<div class="snap-start shrink-0 w-[82vw]">${cardHTML(t)}</div>`
-          ).join('')
-
-          // Dots mobile
-          const dots = document.getElementById('temoignages-dots')
-          if (items.length > 1) {
-            let activeDot = 0
-            dots.innerHTML = items.map((_, i) =>
-              `<button class="temo-dot w-1.5 h-1.5 rounded-full transition-all ${i === 0 ? 'bg-gallery-dark w-4' : 'bg-gallery-gray'}" data-i="${i}"></button>`
-            ).join('')
-            carousel.addEventListener('scroll', () => {
-              const idx = Math.round(carousel.scrollLeft / (carousel.offsetWidth * 0.82))
-              if (idx !== activeDot) {
-                dots.querySelectorAll('.temo-dot').forEach((d, i) => {
-                  d.classList.toggle('bg-gallery-dark', i === idx)
-                  d.classList.toggle('w-4', i === idx)
-                  d.classList.toggle('bg-gallery-gray', i !== idx)
-                  d.classList.toggle('w-1.5', i !== idx)
-                })
-                activeDot = idx
-              }
-            })
-          }
+          // Duplique les items : le marquee anime de 0 → -50% (= 1 set complet)
+          const track = document.createElement('div')
+          track.className = 'temo-track flex gap-5 px-5'
+          track.innerHTML = [...items, ...items].map(cardHTML).join('')
+          marquee.appendChild(track)
 
           section.classList.remove('hidden')
         } catch(e) { /* silencieux si pas encore de témoignages */ }
