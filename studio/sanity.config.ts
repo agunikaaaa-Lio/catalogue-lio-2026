@@ -113,6 +113,17 @@ export default defineConfig({
                   .filter('_type == "artwork" && featured == true')
                   .defaultOrdering([{field: 'titre', direction: 'asc'}])
               ),
+            S.divider(),
+            // ── Témoignages ──────────────────────────────────────────
+            S.listItem()
+              .title('Témoignages clients')
+              .icon(() => '💬')
+              .child(
+                S.documentList()
+                  .title('Témoignages')
+                  .filter('_type == "temoignage"')
+                  .defaultOrdering([{field: 'ordre', direction: 'asc'}])
+              ),
           ]),
     }),
     visionTool(),

@@ -196,6 +196,11 @@
             <a href="#catalog" class="inline-flex items-center gap-3 font-sans text-xs uppercase tracking-[.2em] font-medium text-white border-b border-white/50 pb-1 hover:text-gallery-gold hover:border-gallery-gold transition-colors">
                 Explorer le catalogue <span class="text-base">↓</span>
             </a>
+            <!-- Social proof -->
+            <div id="hero-social-proof" class="hidden mt-8 flex items-center gap-4">
+                <div id="hero-avatars" class="flex -space-x-2"></div>
+                <p id="hero-social-text" class="font-sans text-[11px] text-white/80 leading-snug"></p>
+            </div>
         </div>
         <!-- Dots navigation hero -->
         <div id="hero-dots" class="absolute bottom-6 right-8 lg:bottom-8 lg:right-16 z-10 flex items-center gap-2"></div>
@@ -365,6 +370,22 @@
         </div>
     </div>
 
+    <!-- ═══ TÉMOIGNAGES ════════════════════════════════════════════ -->
+    <section id="temoignages-section" class="hidden border-t border-gallery-gray py-20 lg:py-28">
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+            <div class="flex items-end justify-between mb-14">
+                <div>
+                    <p class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold mb-3 flex items-center gap-2">
+                        <span class="w-5 h-[1px] bg-gallery-gold inline-block"></span>Ils ont fait confiance
+                    </p>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-light text-gallery-dark">Collectionneurs</h2>
+                </div>
+                <span id="temoignages-count" class="font-sans text-[10px] uppercase tracking-[.2em] text-gallery-muted hidden md:block"></span>
+            </div>
+            <div id="temoignages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
     <!-- ═══ FOOTER ══════════════════════════════════════════════════ -->
     <footer class="bg-gallery-offwhite border-t border-gallery-gray py-16 mt-8">
         <div class="max-w-[1600px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-start gap-10">
@@ -427,6 +448,78 @@
         const art = pool[Math.floor(Math.random() * pool.length)]
         document.getElementById('hero-img').src = `${art.photoUrl}?w=2000&auto=format&fit=crop`
         document.getElementById('hero-dots').innerHTML = '' // pas de dots
+      }
+
+      // ── Témoignages ───────────────────────────────────────────────────
+      async function loadTemoignages() {
+        try {
+          const query = `*[_type == "temoignage" && !(_id in path("drafts.**"))] | order(ordre asc) {
+            nom, ville, avis, oeuvre, heroVisible,
+            "photoUrl":           photo.asset->url,
+            "photoTableauUrl":    photoAvecTableau.asset->url,
+            "photoTableauAlt":    photoAvecTableau.alt
+          }`
+          const items = await sanityFetch(query)
+          if (!items || !items.length) return
+
+          // ── Social proof dans le hero ──────────────────────────────
+          const heroPool = items.filter(t => t.heroVisible && t.photoUrl)
+          if (heroPool.length) {
+            const avatars = document.getElementById('hero-avatars')
+            const text    = document.getElementById('hero-social-text')
+            const proof   = document.getElementById('hero-social-proof')
+            avatars.innerHTML = heroPool.slice(0, 5).map(t =>
+              `<img src="${t.photoUrl}?w=80&h=80&auto=format&fit=crop&crop=face"
+                    alt="${t.nom}"
+                    class="w-9 h-9 rounded-full object-cover border-2 border-white/80" />`
+            ).join('')
+            const extra = items.length > 5 ? ` +${items.length - 5}` : ''
+            text.innerHTML = `<span class="font-semibold text-white">${items.length}${extra} collectionneurs</span><br>nous font déjà confiance`
+            proof.classList.remove('hidden')
+            proof.classList.add('flex')
+          }
+
+          // ── Section témoignages ────────────────────────────────────
+          const grid    = document.getElementById('temoignages-grid')
+          const section = document.getElementById('temoignages-section')
+          const count   = document.getElementById('temoignages-count')
+
+          count.textContent = `${items.length} avis`
+          count.classList.remove('hidden')
+
+          grid.innerHTML = items.map(t => {
+            const imgTop = t.photoTableauUrl
+              ? `<div class="relative overflow-hidden aspect-[4/3] bg-gallery-gray mb-6">
+                   <img src="${t.photoTableauUrl}?w=800&auto=format&fit=crop"
+                        alt="${t.photoTableauAlt || t.nom + ' avec son tableau'}"
+                        class="w-full h-full object-cover" />
+                   ${t.oeuvre ? `<span class="absolute bottom-3 left-3 font-sans text-[9px] uppercase tracking-[.18em] bg-white/90 px-3 py-1.5 text-gallery-dark">${t.oeuvre}</span>` : ''}
+                 </div>`
+              : ''
+
+            const avatar = t.photoUrl
+              ? `<img src="${t.photoUrl}?w=80&h=80&auto=format&fit=crop&crop=face"
+                      alt="${t.nom}" class="w-10 h-10 rounded-full object-cover border border-gallery-gray" />`
+              : `<div class="w-10 h-10 rounded-full bg-gallery-gray flex items-center justify-center text-gallery-muted font-serif text-lg">${t.nom[0]}</div>`
+
+            return `
+            <div class="flex flex-col border border-gallery-gray hover:shadow-art transition-shadow duration-500">
+              ${imgTop}
+              <div class="flex flex-col gap-4 p-6">
+                <p class="font-serif text-lg text-gallery-dark leading-relaxed italic">"${t.avis}"</p>
+                <div class="flex items-center gap-3 border-t border-gallery-gray pt-4 mt-auto">
+                  ${avatar}
+                  <div>
+                    <p class="font-sans text-sm font-medium text-gallery-dark">${t.nom}</p>
+                    ${t.ville ? `<p class="font-sans text-[10px] uppercase tracking-[.1em] text-gallery-muted">${t.ville}</p>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>`
+          }).join('')
+
+          section.classList.remove('hidden')
+        } catch(e) { /* silencieux si pas encore de témoignages */ }
       }
 
       function initBioPhotos() {
@@ -936,6 +1029,7 @@
       })
 
       loadArtworks()
+      loadTemoignages()
 
       // ── Loupe / zoom au survol de l'image dans la modal ───────────────
       ;(function() {
