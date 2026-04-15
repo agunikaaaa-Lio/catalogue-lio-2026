@@ -764,7 +764,7 @@
         const artworksQuery = `*[_type == "artwork" && !(_id in path("drafts.**"))] | order(titre asc) {
           _id, titre, dimensions, format,
           prixCatalogue, prixPromo, statut,
-          collection, style, couleurs, ambiance,
+          collection, collectionCustom, style, styleCustom, couleurs, ambiance,
           description, featured,
           "photoUrl": photo.asset->url,
           "altText": photo.alt
@@ -780,7 +780,18 @@
             sanityFetch(artworksQuery),
             sanityFetch(artisteQuery),
           ])
-          allArtworks  = data    || []
+          // Fusionner collectionCustom / styleCustom dans les tableaux principaux
+          allArtworks = (data || []).map(art => ({
+            ...art,
+            collection: [
+              ...(art.collection || []),
+              ...(art.collectionCustom ? [art.collectionCustom.trim()] : []),
+            ].filter((v, i, a) => v && a.indexOf(v) === i),
+            style: [
+              ...(art.style || []),
+              ...(art.styleCustom ? [art.styleCustom.trim()] : []),
+            ].filter((v, i, a) => v && a.indexOf(v) === i),
+          }))
           artisteData  = artiste || null
 
           // Mise à jour footer téléphone

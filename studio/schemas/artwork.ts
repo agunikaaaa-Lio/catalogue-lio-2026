@@ -107,23 +107,39 @@ export const artworkType = defineType({
     defineField({
       name: 'collection',
       title: 'Collection',
-      description: 'Tape le nom de la collection puis appuie sur Entrée. Tu peux créer de nouvelles collections librement.',
+      description: '👆 Coche une ou plusieurs collections. Pour ajouter une nouvelle collection au catalogue, demande-le via le chat.',
       type: 'array',
       of: [{type: 'string'}],
       options: {
+        list: COLLECTIONS.map((c) => ({title: c, value: c})),
         layout: 'tags',
       },
     }),
 
     defineField({
+      name: 'collectionCustom',
+      title: '➕ Nouvelle collection (si absente de la liste)',
+      description: 'Si l\'œuvre appartient à une collection qui n\'existe pas encore, tape son nom ici. Elle sera ajoutée au catalogue automatiquement.',
+      type: 'string',
+    }),
+
+    defineField({
       name: 'style',
       title: 'Style pictural',
-      description: 'Tape le style puis appuie sur Entrée. Tu peux créer de nouveaux styles librement.',
+      description: '👆 Coche un ou plusieurs styles. Pour ajouter un nouveau style au catalogue, demande-le via le chat.',
       type: 'array',
       of: [{type: 'string'}],
       options: {
+        list: STYLES.map((s) => ({title: s, value: s})),
         layout: 'tags',
       },
+    }),
+
+    defineField({
+      name: 'styleCustom',
+      title: '➕ Nouveau style pictural (si absent de la liste)',
+      description: 'Si l\'œuvre a un style qui n\'existe pas encore, tape son nom ici. Il sera ajouté au catalogue automatiquement.',
+      type: 'string',
     }),
 
     defineField({
