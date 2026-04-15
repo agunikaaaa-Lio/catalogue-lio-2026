@@ -1111,7 +1111,7 @@
           t.classList.toggle('text-gallery-dark', match)
           t.classList.toggle('text-gallery-muted', !match)
         })
-        document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})
+        const _cat = document.getElementById('catalog'); if (_cat) window.scrollTo({ top: _cat.offsetTop - 80, behavior: 'smooth' })
         applyFilters()
       }
 
@@ -1134,7 +1134,7 @@
           t.classList.toggle('text-gallery-dark', match)
           t.classList.toggle('text-gallery-muted', !match)
         })
-        document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})
+        const _cat = document.getElementById('catalog'); if (_cat) window.scrollTo({ top: _cat.offsetTop - 80, behavior: 'smooth' })
         applyFilters()
       }
 
