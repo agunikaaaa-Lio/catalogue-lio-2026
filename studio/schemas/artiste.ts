@@ -61,14 +61,16 @@ export const artisteType = defineType({
     }),
 
     defineField({
-      name: 'heroArtworks',
-      title: '🖼️ Photos du Hero — Sélecteur',
-      description: 'Choisis les œuvres qui apparaissent en fond du hero (une est tirée au sort à chaque chargement). Si vide, les œuvres "Featured" sont utilisées.',
+      name: 'heroImages',
+      title: '🖼️ Photos du Hero — Upload direct',
+      description: 'Upload ici les photos qui apparaîtront en fond du hero (mockups, ambiances, œuvres…). Indépendant du catalogue. Une photo est tirée au sort à chaque chargement.',
       type: 'array',
       of: [{
-        type: 'reference',
-        to: [{ type: 'artwork' }],
-        options: { disableNew: true },
+        type: 'image',
+        options: { hotspot: true },
+        fields: [
+          defineField({ name: 'alt', title: 'Description (optionnel)', type: 'string' }),
+        ],
       }],
     }),
 
