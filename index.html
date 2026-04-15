@@ -489,11 +489,31 @@
             sanityFetch(`*[_type == "temoignage" && !(_id in path("drafts.**"))] | order(ordre asc) {
               nom, ville, avis, oeuvre,
               "photoUrl":           photo.asset->url,
+              "photoRef":           photo.asset._ref,
               "photoTableauUrl":    photoAvecTableau.asset->url,
+              "photoTableauRef":    photoAvecTableau.asset._ref,
               "photoTableauAlt":    photoAvecTableau.alt
             }`),
             sanityFetch(`*[_type == "artiste"][0] { nbCollectionneurs }`),
           ])
+
+          // Construit une URL CDN depuis la référence brute Sanity
+          // Fallback si photo.asset->url revient null (bug GROQ ocasionnel)
+          // Ref format : "image-{hash}-{w}x{h}-{ext}"
+          function refToUrl(ref, w = 200, h = 200) {
+            if (!ref || !ref.startsWith('image-')) return null
+            const body     = ref.slice(6)                          // retire "image-"
+            const lastDash = body.lastIndexOf('-')
+            const filename = body.slice(0, lastDash) + '.' + body.slice(lastDash + 1)
+            return `https://cdn.sanity.io/images/${SANITY_PROJECT_ID}/${SANITY_DATASET}/${filename}?w=${w}&h=${h}&fm=jpg&fit=crop&crop=face`
+          }
+
+          // Log temporaire pour diagnostic — ouvrir F12 → Console
+          console.log('[temo] items:', (items||[]).map(t => ({
+            nom: t.nom,
+            photoUrl: t.photoUrl,
+            photoRef: t.photoRef,
+          })))
 
           // ── Social proof hero — cascade de cercles ────────────────
           ;(function() {
@@ -577,10 +597,15 @@
           const cardHTML = (t) => {
             const meta = [t.ville, t.oeuvre].filter(Boolean).join(' · ')
 
+            // URL portrait : GROQ direct ou fallback depuis la ref brute
+            const portraitUrl = t.photoUrl || refToUrl(t.photoRef, 80, 80)
+            // URL image tableau
+            const tableauUrl  = t.photoTableauUrl || refToUrl(t.photoTableauRef, 300, 300)
+
             // Photo de l'œuvre chez le collectionneur (carré)
-            const imageCol = t.photoTableauUrl
+            const imageCol = tableauUrl
               ? `<div style="width:130px;min-width:130px;height:130px;overflow:hidden;background:#f0f0f0;align-self:flex-start;">
-                   <img src="${t.photoTableauUrl}?w=300&h=300&fm=jpg&fit=crop"
+                   <img src="${tableauUrl}?w=300&h=300&fm=jpg&fit=crop"
                         alt="${t.photoTableauAlt || t.oeuvre || ''}"
                         style="width:100%;height:100%;object-fit:cover;display:block;"
                         onerror="this.parentNode.style.display='none'" />
@@ -589,7 +614,7 @@
 
             return `
             <div class="shrink-0 border border-gallery-gray flex bg-white overflow-hidden"
-                 style="width:${t.photoTableauUrl ? '400px' : '300px'};cursor:default;">
+                 style="width:${tableauUrl ? '400px' : '300px'};cursor:default;">
               ${imageCol}
               <!-- Texte -->
               <div style="padding:20px;display:flex;flex-direction:column;gap:14px;flex:1;min-width:0;">
@@ -600,8 +625,8 @@
                 <div style="margin-top:auto;padding-top:12px;border-top:1px solid #e8e8e8;display:flex;align-items:center;gap:10px;">
                   <!-- Bulle portrait : photo si dispo, sinon initiale -->
                   <div style="width:30px;height:30px;border-radius:50%;overflow:hidden;border:1px solid #e8e8e8;background:#f0f0f0;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
-                    ${t.photoUrl
-                      ? `<img src="${t.photoUrl}?w=80&h=80&fm=jpg&fit=crop&crop=face"
+                    ${portraitUrl
+                      ? `<img src="${portraitUrl}"
                                style="width:100%;height:100%;object-fit:cover;display:block;"
                                onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
                          <span style="display:none;font-family:serif;font-size:13px;color:#999;">${(t.nom||'?')[0].toUpperCase()}</span>`
