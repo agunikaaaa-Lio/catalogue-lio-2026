@@ -479,17 +479,20 @@
         </div>
 
         <!-- Contenu pleine page -->
-        <div class="flex flex-col lg:flex-row h-full pt-[65px]">
+        <!-- Mobile : scroll vertical. Desktop : côte à côte fixe -->
+        <div class="flex flex-col lg:flex-row lg:h-full pt-[65px] overflow-y-auto lg:overflow-hidden">
 
-            <!-- Image — 62% -->
-            <div class="lg:w-[62%] h-[70vh] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative overflow-hidden">
+            <!-- Image — pleine largeur mobile / 62% desktop -->
+            <div class="w-full lg:w-[62%] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative">
+                <!-- Mobile : image pleine largeur, hauteur naturelle -->
+                <!-- Desktop : object-fit contain dans le conteneur pleine hauteur -->
                 <img id="modal-img" src="" alt=""
-                     class="art-image select-none"
-                     style="width:100%;height:100%;object-fit:contain;
+                     class="art-image select-none w-full lg:w-auto lg:h-full"
+                     style="height:auto;object-fit:contain;display:block;
                             transition:opacity .3s;cursor:zoom-in;
-                            box-shadow:0 12px 48px rgba(0,0,0,0.18),0 2px 8px rgba(0,0,0,0.08)" />
-                <!-- hint loupe -->
-                <div id="modal-zoom-hint" class="absolute bottom-4 right-4 flex items-center gap-1.5 text-[9px] uppercase tracking-[.2em] text-gallery-muted opacity-60 pointer-events-none select-none">
+                            box-shadow:0 8px 32px rgba(0,0,0,0.15)" />
+                <!-- hint loupe desktop uniquement -->
+                <div id="modal-zoom-hint" class="hidden lg:flex absolute bottom-4 right-4 items-center gap-1.5 text-[9px] uppercase tracking-[.2em] text-gallery-muted opacity-60 pointer-events-none select-none">
                     <i class="ph ph-magnifying-glass-plus text-sm"></i> Survol pour zoomer
                 </div>
                 <div id="modal-sold-badge" class="hidden absolute inset-0 flex items-center justify-center">
@@ -497,8 +500,8 @@
                 </div>
             </div>
 
-            <!-- Détails — 38% -->
-            <div class="lg:w-[38%] h-full overflow-y-auto flex flex-col justify-between p-10 lg:p-14 border-l border-gallery-gray">
+            <!-- Détails — 38% desktop / pleine largeur mobile -->
+            <div class="w-full lg:w-[38%] lg:h-full lg:overflow-y-auto flex flex-col justify-between p-8 lg:p-14 border-t lg:border-t-0 lg:border-l border-gallery-gray">
                 <div class="flex flex-col gap-5 pt-2">
                     <div>
                         <p id="modal-collection" class="font-sans text-[9px] uppercase tracking-[.28em] text-gallery-gold mb-3 flex items-center gap-2">
