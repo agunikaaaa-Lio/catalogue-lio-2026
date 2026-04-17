@@ -218,9 +218,7 @@
         }
         .art-image {
           display: block;
-          max-width: 100%;
-          max-height: 100%;
-          width: auto;
+          width: 100%;
           height: auto;
           object-fit: contain;
           transition: transform 1.2s cubic-bezier(.19,1,.22,1);
@@ -1003,9 +1001,9 @@
                  data-id="${art._id}">
           <div class="relative shadow-sm group-hover:shadow-hover transition-shadow duration-500">
             ${cardSold(art)}
-            <div class="art-container w-full aspect-[4/5]">
+            <div class="art-container w-full">
               <img src="${img}" alt="${(art.altText||art.titre).replace(/"/g,'')}" loading="lazy"
-                   class="art-image" style="max-height:84%" />
+                   class="art-image" />
             </div>
             <button class="inquire-btn absolute bottom-5 left-1/2 -translate-x-1/2 bg-white px-6 py-2.5 text-[10px] uppercase tracking-[.15em] font-medium border border-gallery-gray shadow-md z-10 hover:bg-gallery-dark hover:text-white transition-colors whitespace-nowrap">
               Voir l'œuvre
@@ -1034,9 +1032,9 @@
           <div class="flex flex-col lg:flex-row shadow-art group-hover:shadow-hover transition-shadow duration-500">
             <div class="relative lg:w-[58%] overflow-hidden">
               ${cardSold(art)}
-              <div class="art-container w-full aspect-[4/3] lg:aspect-auto lg:h-[65vh]">
+              <div class="art-container w-full lg:h-[65vh]">
                 <img src="${img}" alt="${(art.altText||art.titre).replace(/"/g,'')}" loading="lazy"
-                     class="art-image" style="max-height:90%" />
+                     class="art-image" />
               </div>
             </div>
             <div class="lg:w-[42%] flex flex-col justify-center p-10 lg:p-16 gap-5 bg-[#F7F5F0] border-t lg:border-t-0 lg:border-l border-gallery-gray">
