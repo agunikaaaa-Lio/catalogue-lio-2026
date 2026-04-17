@@ -487,17 +487,17 @@
         </div>
 
         <!-- Contenu pleine page -->
-        <!-- Mobile : h-full + overflow-y-auto = scroll vertical. Desktop : flex row fixe -->
-        <div class="flex flex-col lg:flex-row h-full pt-[65px] overflow-y-auto lg:overflow-hidden">
+        <!-- Mobile : scroll vertical. Desktop : absolute inset-0 top-[65px] = zone exacte sous la nav -->
+        <div class="flex flex-col lg:flex-row lg:absolute lg:inset-0 lg:top-[65px] overflow-y-auto lg:overflow-hidden">
 
             <!-- Image — pleine largeur mobile / 62% desktop -->
-            <div class="w-full lg:w-[62%] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative lg:p-12">
+            <div class="w-full lg:w-[62%] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative lg:p-12 overflow-hidden">
                 <!-- Mobile : image pleine largeur, hauteur naturelle -->
-                <!-- Desktop : mat lg:p-12 + max-height pour proportions galerie -->
+                <!-- Desktop : conteneur = exactement la zone dispo, image max 100% x 100% -->
                 <img id="modal-img" src="" alt=""
                      class="select-none block"
                      style="width:auto;height:auto;
-                            max-width:100%;max-height:calc(100vh - 65px - 6rem);
+                            max-width:100%;max-height:100%;
                             object-fit:contain;
                             transition:opacity .3s;cursor:zoom-in;
                             box-shadow:0 8px 32px rgba(0,0,0,0.15)" />
