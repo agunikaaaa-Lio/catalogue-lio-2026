@@ -495,8 +495,10 @@
                 <!-- Mobile : image pleine largeur, hauteur naturelle -->
                 <!-- Desktop : object-fit contain dans le conteneur pleine hauteur -->
                 <img id="modal-img" src="" alt=""
-                     class="art-image select-none w-full lg:w-auto lg:h-full"
-                     style="height:auto;object-fit:contain;display:block;
+                     class="select-none block"
+                     style="width:auto;height:auto;
+                            max-width:100%;max-height:calc(100vh - 65px);
+                            object-fit:contain;margin:auto;
                             transition:opacity .3s;cursor:zoom-in;
                             box-shadow:0 8px 32px rgba(0,0,0,0.15)" />
                 <!-- Bouton zoom mobile uniquement -->
