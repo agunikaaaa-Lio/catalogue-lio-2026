@@ -458,6 +458,16 @@
         </div>
     </main>
 
+    <!-- ═══ OVERLAY ZOOM IMAGE MOBILE ══════════════════════════════════ -->
+    <div id="mobile-zoom-overlay" class="fixed inset-0 z-[90] hidden lg:hidden bg-black"
+         style="overflow:auto;-webkit-overflow-scrolling:touch">
+        <button onclick="closeMobileZoom()" class="fixed top-4 right-4 z-[91] bg-white/20 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center">
+            <i class="ph ph-x text-white text-xl"></i>
+        </button>
+        <img id="mobile-zoom-img" src="" alt=""
+             style="width:100%;height:auto;display:block;touch-action:pinch-zoom" />
+    </div>
+
     <!-- ═══ MODAL PLEINE PAGE ════════════════════════════════════════ -->
     <div id="modal" class="fixed inset-0 z-[70] hidden bg-white"
          style="opacity:0;transition:opacity .35s ease">
@@ -479,8 +489,8 @@
         </div>
 
         <!-- Contenu pleine page -->
-        <!-- Mobile : scroll vertical. Desktop : côte à côte fixe -->
-        <div class="flex flex-col lg:flex-row lg:h-full pt-[65px] overflow-y-auto lg:overflow-hidden">
+        <!-- Mobile : h-full + overflow-y-auto = scroll vertical. Desktop : flex row fixe -->
+        <div class="flex flex-col lg:flex-row h-full pt-[65px] overflow-y-auto lg:overflow-hidden">
 
             <!-- Image — pleine largeur mobile / 62% desktop -->
             <div class="w-full lg:w-[62%] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative">
@@ -491,6 +501,10 @@
                      style="height:auto;object-fit:contain;display:block;
                             transition:opacity .3s;cursor:zoom-in;
                             box-shadow:0 8px 32px rgba(0,0,0,0.15)" />
+                <!-- Bouton zoom mobile uniquement -->
+                <button onclick="openMobileZoom()" class="lg:hidden absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm border border-gallery-gray rounded-full w-10 h-10 flex items-center justify-center shadow-md z-10">
+                    <i class="ph ph-magnifying-glass-plus text-lg text-gallery-dark"></i>
+                </button>
                 <!-- hint loupe desktop uniquement -->
                 <div id="modal-zoom-hint" class="hidden lg:flex absolute bottom-4 right-4 items-center gap-1.5 text-[9px] uppercase tracking-[.2em] text-gallery-muted opacity-60 pointer-events-none select-none">
                     <i class="ph ph-magnifying-glass-plus text-sm"></i> Survol pour zoomer
@@ -1455,6 +1469,22 @@
         const origClose = window.closeModal
         window.closeModal = function() { loupe.style.display='none'; origClose() }
       })()
+
+      // ── Zoom image mobile ──────────────────────────────────────────
+      window.openMobileZoom = function() {
+        const src = document.getElementById('modal-img').src
+        const alt = document.getElementById('modal-img').alt
+        const overlay = document.getElementById('mobile-zoom-overlay')
+        const img = document.getElementById('mobile-zoom-img')
+        // Charger la version haute résolution (1400px large)
+        img.src = src.replace(/\?.*$/, '') + '?w=1400&fm=jpg&fit=max'
+        img.alt = alt
+        overlay.classList.remove('hidden')
+        overlay.scrollTop = 0
+      }
+      window.closeMobileZoom = function() {
+        document.getElementById('mobile-zoom-overlay').classList.add('hidden')
+      }
     </script>
 </body>
 </html>
