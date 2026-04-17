@@ -482,11 +482,12 @@
         <div class="flex flex-col lg:flex-row h-full pt-[65px]">
 
             <!-- Image — 62% -->
-            <div class="lg:w-[62%] h-[50vh] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative overflow-hidden"
-                 style="padding:3%">
+            <div class="lg:w-[62%] h-[70vh] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative overflow-hidden"
+                 style="padding:0 0 0 0">
                 <img id="modal-img" src="" alt=""
                      class="art-image select-none"
-                     style="max-height:94%;max-width:94%;transition:opacity .3s;cursor:zoom-in;
+                     style="max-height:100%;max-width:100%;width:auto;height:auto;
+                            object-fit:contain;transition:opacity .3s;cursor:zoom-in;
                             box-shadow:0 12px 48px rgba(0,0,0,0.18),0 2px 8px rgba(0,0,0,0.08)" />
                 <!-- hint loupe -->
                 <div id="modal-zoom-hint" class="absolute bottom-4 right-4 flex items-center gap-1.5 text-[9px] uppercase tracking-[.2em] text-gallery-muted opacity-60 pointer-events-none select-none">
@@ -1410,68 +1411,76 @@
       loadArtworks()
       loadTemoignages()
 
-      // ── Loupe / zoom au survol de l'image dans la modal ───────────────
+      // ── Loupe desktop / zoom tactile mobile ───────────────────────────
       ;(function() {
-        const ZOOM   = 2.8   // facteur de grossissement
-        const SIZE   = 180   // diamètre de la loupe en px
-        const BORDER = 1     // épaisseur du bord
+        const ZOOM   = 2.8
+        const SIZE   = 180
+        const isMobile = () => window.matchMedia('(hover: none)').matches
 
-        // Création de la loupe
+        // ── Loupe desktop ─────────────────────────────────────────────
         const loupe = document.createElement('div')
         loupe.id = 'loupe'
         Object.assign(loupe.style, {
-          position:       'fixed',
-          width:          SIZE + 'px',
-          height:         SIZE + 'px',
-          borderRadius:   '50%',
-          border:         `${BORDER}px solid rgba(0,0,0,0.12)`,
-          boxShadow:      '0 8px 32px rgba(0,0,0,0.2)',
-          backgroundRepeat: 'no-repeat',
-          pointerEvents:  'none',
-          display:        'none',
-          zIndex:         '9999',
-          cursor:         'none',
+          position: 'fixed', width: SIZE+'px', height: SIZE+'px',
+          borderRadius: '50%', border: '1px solid rgba(0,0,0,0.12)',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+          backgroundRepeat: 'no-repeat', pointerEvents: 'none',
+          display: 'none', zIndex: '9999', cursor: 'none',
         })
         document.body.appendChild(loupe)
 
-        function updateLoupe(e) {
+        function applyLoupe(clientX, clientY) {
           const img  = document.getElementById('modal-img')
           if (!img || !img.src) return
           const rect = img.getBoundingClientRect()
-          const x    = e.clientX - rect.left   // position dans l'image rendue
-          const y    = e.clientY - rect.top
-
-          // Arrêt si on sort de l'image
-          if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-            loupe.style.display = 'none'; return
-          }
-
-          const bgW = rect.width  * ZOOM
-          const bgH = rect.height * ZOOM
-          const bgX = -(x * ZOOM - SIZE / 2)
-          const bgY = -(y * ZOOM - SIZE / 2)
-
-          loupe.style.display         = 'block'
-          loupe.style.left            = (e.clientX - SIZE / 2) + 'px'
-          loupe.style.top             = (e.clientY - SIZE / 2) + 'px'
-          loupe.style.backgroundImage = `url(${img.src})`
-          loupe.style.backgroundSize  = `${bgW}px ${bgH}px`
-          loupe.style.backgroundPosition = `${bgX}px ${bgY}px`
+          const x = clientX - rect.left
+          const y = clientY - rect.top
+          if (x < 0 || y < 0 || x > rect.width || y > rect.height) { loupe.style.display='none'; return }
+          const bgW = rect.width * ZOOM, bgH = rect.height * ZOOM
+          loupe.style.display = 'block'
+          loupe.style.left    = (clientX - SIZE/2) + 'px'
+          loupe.style.top     = (clientY - SIZE/2) + 'px'
+          loupe.style.backgroundImage    = `url(${img.src})`
+          loupe.style.backgroundSize     = `${bgW}px ${bgH}px`
+          loupe.style.backgroundPosition = `${-(x*ZOOM - SIZE/2)}px ${-(y*ZOOM - SIZE/2)}px`
         }
 
         document.addEventListener('mousemove', e => {
-          const img = document.getElementById('modal-img')
+          if (isMobile()) return
           const modal = document.getElementById('modal')
-          if (!img || modal.classList.contains('hidden')) { loupe.style.display='none'; return }
-          updateLoupe(e)
+          if (!modal || modal.classList.contains('hidden')) { loupe.style.display='none'; return }
+          applyLoupe(e.clientX, e.clientY)
+        })
+        document.addEventListener('mouseleave', () => { loupe.style.display='none' })
+
+        // ── Zoom tactile mobile ───────────────────────────────────────
+        // Tap sur l'image → affiche la loupe qui suit le doigt
+        let touchActive = false
+        document.addEventListener('touchstart', e => {
+          const modal = document.getElementById('modal')
+          if (!modal || modal.classList.contains('hidden')) return
+          const img = document.getElementById('modal-img')
+          if (!img || !img.contains(e.target)) return
+          touchActive = true
+          const t = e.touches[0]
+          applyLoupe(t.clientX, t.clientY)
+          e.preventDefault()
+        }, { passive: false })
+
+        document.addEventListener('touchmove', e => {
+          if (!touchActive) return
+          const t = e.touches[0]
+          applyLoupe(t.clientX, t.clientY)
+          e.preventDefault()
+        }, { passive: false })
+
+        document.addEventListener('touchend', () => {
+          touchActive = false
+          setTimeout(() => { loupe.style.display='none' }, 300)
         })
 
-        // Cache la loupe quand la souris quitte l'image
-        document.addEventListener('mouseleave', () => { loupe.style.display = 'none' })
-
-        // Cache aussi quand on ferme la modal
         const origClose = window.closeModal
-        window.closeModal = function() { loupe.style.display = 'none'; origClose() }
+        window.closeModal = function() { loupe.style.display='none'; touchActive=false; origClose() }
       })()
     </script>
 </body>
