@@ -491,14 +491,14 @@
         <div class="flex flex-col lg:flex-row h-full pt-[65px] overflow-y-auto lg:overflow-hidden">
 
             <!-- Image — pleine largeur mobile / 62% desktop -->
-            <div class="w-full lg:w-[62%] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative">
+            <div class="w-full lg:w-[62%] lg:h-full flex items-center justify-center bg-[#F7F5F0] relative lg:p-12">
                 <!-- Mobile : image pleine largeur, hauteur naturelle -->
-                <!-- Desktop : object-fit contain dans le conteneur pleine hauteur -->
+                <!-- Desktop : mat lg:p-12 + max-height pour proportions galerie -->
                 <img id="modal-img" src="" alt=""
                      class="select-none block"
                      style="width:auto;height:auto;
-                            max-width:100%;max-height:calc(100vh - 65px);
-                            object-fit:contain;margin:auto;
+                            max-width:100%;max-height:calc(100vh - 65px - 6rem);
+                            object-fit:contain;
                             transition:opacity .3s;cursor:zoom-in;
                             box-shadow:0 8px 32px rgba(0,0,0,0.15)" />
                 <!-- Bouton zoom mobile uniquement -->
