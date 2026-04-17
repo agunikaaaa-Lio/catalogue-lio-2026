@@ -1411,13 +1411,11 @@
       loadArtworks()
       loadTemoignages()
 
-      // ── Loupe desktop / zoom tactile mobile ───────────────────────────
+      // ── Loupe desktop uniquement (mobile : pinch natif du navigateur) ──
       ;(function() {
-        const ZOOM   = 2.8
-        const SIZE   = 180
-        const isMobile = () => window.matchMedia('(hover: none)').matches
+        const ZOOM = 2.8
+        const SIZE = 180
 
-        // ── Loupe desktop ─────────────────────────────────────────────
         const loupe = document.createElement('div')
         loupe.id = 'loupe'
         Object.assign(loupe.style, {
@@ -1429,58 +1427,31 @@
         })
         document.body.appendChild(loupe)
 
-        function applyLoupe(clientX, clientY) {
-          const img  = document.getElementById('modal-img')
-          if (!img || !img.src) return
+        function updateLoupe(e) {
+          const img   = document.getElementById('modal-img')
+          const modal = document.getElementById('modal')
+          if (!img || !modal || modal.classList.contains('hidden')) { loupe.style.display='none'; return }
           const rect = img.getBoundingClientRect()
-          const x = clientX - rect.left
-          const y = clientY - rect.top
+          const x = e.clientX - rect.left
+          const y = e.clientY - rect.top
           if (x < 0 || y < 0 || x > rect.width || y > rect.height) { loupe.style.display='none'; return }
           const bgW = rect.width * ZOOM, bgH = rect.height * ZOOM
-          loupe.style.display = 'block'
-          loupe.style.left    = (clientX - SIZE/2) + 'px'
-          loupe.style.top     = (clientY - SIZE/2) + 'px'
-          loupe.style.backgroundImage    = `url(${img.src})`
-          loupe.style.backgroundSize     = `${bgW}px ${bgH}px`
-          loupe.style.backgroundPosition = `${-(x*ZOOM - SIZE/2)}px ${-(y*ZOOM - SIZE/2)}px`
+          loupe.style.display             = 'block'
+          loupe.style.left                = (e.clientX - SIZE/2) + 'px'
+          loupe.style.top                 = (e.clientY - SIZE/2) + 'px'
+          loupe.style.backgroundImage     = `url(${img.src})`
+          loupe.style.backgroundSize      = `${bgW}px ${bgH}px`
+          loupe.style.backgroundPosition  = `${-(x*ZOOM - SIZE/2)}px ${-(y*ZOOM - SIZE/2)}px`
         }
 
-        document.addEventListener('mousemove', e => {
-          if (isMobile()) return
-          const modal = document.getElementById('modal')
-          if (!modal || modal.classList.contains('hidden')) { loupe.style.display='none'; return }
-          applyLoupe(e.clientX, e.clientY)
-        })
-        document.addEventListener('mouseleave', () => { loupe.style.display='none' })
-
-        // ── Zoom tactile mobile ───────────────────────────────────────
-        // Tap sur l'image → affiche la loupe qui suit le doigt
-        let touchActive = false
-        document.addEventListener('touchstart', e => {
-          const modal = document.getElementById('modal')
-          if (!modal || modal.classList.contains('hidden')) return
-          const img = document.getElementById('modal-img')
-          if (!img || !img.contains(e.target)) return
-          touchActive = true
-          const t = e.touches[0]
-          applyLoupe(t.clientX, t.clientY)
-          e.preventDefault()
-        }, { passive: false })
-
-        document.addEventListener('touchmove', e => {
-          if (!touchActive) return
-          const t = e.touches[0]
-          applyLoupe(t.clientX, t.clientY)
-          e.preventDefault()
-        }, { passive: false })
-
-        document.addEventListener('touchend', () => {
-          touchActive = false
-          setTimeout(() => { loupe.style.display='none' }, 300)
-        })
+        // Loupe uniquement sur les appareils avec souris (hover)
+        if (window.matchMedia('(hover: hover)').matches) {
+          document.addEventListener('mousemove', updateLoupe)
+          document.addEventListener('mouseleave', () => { loupe.style.display='none' })
+        }
 
         const origClose = window.closeModal
-        window.closeModal = function() { loupe.style.display='none'; touchActive=false; origClose() }
+        window.closeModal = function() { loupe.style.display='none'; origClose() }
       })()
     </script>
 </body>
