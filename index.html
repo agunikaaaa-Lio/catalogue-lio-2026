@@ -1123,6 +1123,45 @@
         </div>`
       }
 
+      // ── Tri visuel par format : portrait/carré → small, paysage/panoramique → hero ──
+      function getFormatRatio(art) {
+        // 1. Code format Sanity (ex: "40F", "50P", "80M", "80x80")
+        if (art.format) {
+          const f = art.format.toUpperCase().trim()
+          if (f.endsWith('M')) return 2.2   // Marine = très large
+          if (f.endsWith('P')) return 1.5   // Paysage = large
+          if (f.endsWith('F')) return 0.75  // Figuratif = portrait
+        }
+        // 2. Dimensions (ex: "100x81cm", "80×60")
+        if (art.dimensions) {
+          const m = art.dimensions.match(/(\d+)[x×X](\d+)/i)
+          if (m) return parseInt(m[1]) / parseInt(m[2])
+        }
+        return 0.8 // défaut portrait si inconnu
+      }
+
+      function sortByVisualRhythm(artworks) {
+        const wide = artworks.filter(a => getFormatRatio(a) > 1.15) // paysage / panoramique
+        const tall = artworks.filter(a => getFormatRatio(a) <= 1.15) // portrait / carré
+
+        // Dans chaque groupe : trier par ratio pour rapprocher les formats similaires
+        wide.sort((a, b) => getFormatRatio(b) - getFormatRatio(a)) // plus large en premier
+        tall.sort((a, b) => getFormatRatio(a) - getFormatRatio(b)) // plus portrait en premier
+
+        // Intercaler : 2 tall (small cards) → 1 wide (hero) → 2 tall → 1 wide …
+        const result = []
+        let wi = 0, ti = 0
+        while (wi < wide.length || ti < tall.length) {
+          for (let k = 0; k < 2; k++) {
+            if (ti < tall.length)      result.push(tall[ti++])
+            else if (wi < wide.length) result.push(wide[wi++])
+          }
+          if (wi < wide.length)        result.push(wide[wi++])
+          else if (ti < tall.length)   result.push(tall[ti++])
+        }
+        return result
+      }
+
       // ── Render avec rythme éditorial : 2 petites → 1 hero → 2 petites → … ──
       function renderSection(artworks, startDelay) {
         let html = ''
@@ -1181,8 +1220,8 @@
           let bioInserted = false
 
           for (const col of [...COLLECTIONS, 'Autres']) {
-            const arts = sections[col]
-            if (!arts || !arts.length) continue
+            const arts = sortByVisualRhythm(sections[col] || [])
+            if (!arts.length) continue
             html += sectionHeader(col, arts.length)
 
             if (!bioInserted) {
@@ -1209,9 +1248,9 @@
           grid.innerHTML = html
 
         } else {
-          // Mode filtré : grille 2 colonnes + rythme hero, sans header de section
+          // Mode filtré : tri visuel + rythme hero
           let html = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-16">'
-          html += renderSection(artworks, 0)
+          html += renderSection(sortByVisualRhythm(artworks), 0)
           html += '</div>'
           grid.innerHTML = html
         }
